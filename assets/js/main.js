@@ -1,0 +1,527 @@
+/* =========================================================
+   Ayoub Oihi — portfolio
+   👉 Everything you may want to change is in CONFIG and DATA.
+   ========================================================= */
+
+const CONFIG = {
+  email: "ayouboihi9@gmail.com",
+  linkedin: "https://www.linkedin.com/in/ayoub-oihi-0580a5229/",
+  cvUrl: "assets/cv/Ayoub_Oihi_CV.pdf",
+};
+
+/* ---------- Orbit gallery tiles (intro) ---------- */
+const TILES_UNUSED = [
+  ["uhi-class", "Hitzeinsel · Mannheim"], ["crop", "Kulturarten · Bayern"], ["fire", "Waldbrandrisiko · Rif"],
+  ["ndvi-chg", "NDVI-Änderung · Bayern"], ["uhi-lst", "LST · Landsat 9"], ["crop-aug", "Sentinel-2 · Aug 2023"],
+  ["fire-nbr", "NBR · Rif"], ["ndvi23", "NDVI 2023"], ["uhi-ndvi", "NDVI · Mannheim"],
+  ["crop-apr", "Sentinel-2 · Apr 2023"], ["fire-ndwi", "NDWI · Rif"], ["crop-sep", "Sentinel-2 · Sep 2023"],
+];
+
+/* ---------- Projects ---------- */
+const PROJECTS = [
+  {
+    id: "gw", tags: ["de", "dl"], featured: true, img: "gw-compare", year: "2025",
+    repo: "https://github.com/ayouboihi/groundwater_prediction",
+    stack: ["Python", "TensorFlow", "XGBoost", "DWD", "ERA5"],
+    kpi: [["0.90", "R² (GRU)"], ["6", "Modelle"], ["0.52 m", "RMSE"]],
+    de: { place: "Bayern", title: "Grundwasser-Vorhersage Bayern",
+      short: "Sechs Modelle (RF, XGBoost, SVR, Gradient Boosting, LSTM, GRU) sagen Grundwasserstände aus Klimadaten voraus. Das GRU-Netz gewinnt deutlich.",
+      body: ["Klimavariablen vom Deutschen Wetterdienst (DWD) und ERA5 als Eingaben, mit Lag-Features und gleitenden Mitteln.",
+             "Vergleich von klassischem ML und Deep Learning mit R², RMSE und MAE.",
+             "Feature Importance: Verdunstung dominiert, Niederschlag wirkt mit ca. 2 Monaten Verzögerung."],
+      note: "Ehrlicher Hinweis: Die Grundwasser-Zielreihe ist synthetisch erzeugt (Methodik-Demo). Der nächste Schritt ist der Einsatz echter Pegeldaten des Gewässerkundlichen Dienstes Bayern." },
+    en: { place: "Bavaria", title: "Groundwater Prediction Bavaria",
+      short: "Six models (RF, XGBoost, SVR, Gradient Boosting, LSTM, GRU) predict groundwater levels from climate data. The GRU clearly wins.",
+      body: ["Climate variables from the German Weather Service (DWD) and ERA5 as inputs, with lag features and rolling means.",
+             "Classic ML vs. deep learning, compared on R², RMSE and MAE.",
+             "Feature importance: evaporation dominates; precipitation acts with a ~2-month lag."],
+      note: "Honest note: the groundwater target series is synthetic (method demo). Next step: real well data from the Bavarian hydrological service." },
+  },
+  {
+    id: "uhi", tags: ["de"], img: "uhi-map", year: "2025",
+    repo: "https://github.com/ayouboihi/urban-heat-island-mannheim",
+    stack: ["Landsat 9", "Rasterio", "NumPy"],
+    kpi: [["56 °C", "max. LST"], ["−0.57", "r LST–NDVI"], ["15.6 %", "Hitzeinsel"]],
+    de: { place: "Mannheim", title: "Städtische Hitzeinseln Mannheim",
+      short: "Landoberflächentemperatur aus Landsat 9 (25. Juni 2023), mit NDVI verknüpft und in vier Hitzeklassen eingeteilt.",
+      body: ["Thermalband ST_B10 → Landoberflächentemperatur: Mittel 38,3 °C, Maximum 56,3 °C im Industriegebiet.",
+             "Starke negative Korrelation mit der Vegetation (r = −0,57): Grün kühlt.",
+             "15,6 % der Fläche als Hitzeinsel klassifiziert — Grundlage für Begrünungsplanung."] },
+    en: { place: "Mannheim", title: "Urban Heat Islands Mannheim",
+      short: "Land surface temperature from Landsat 9 (25 June 2023), linked to NDVI and split into four heat classes.",
+      body: ["Thermal band ST_B10 → land surface temperature: mean 38.3 °C, max 56.3 °C in the industrial zone.",
+             "Strong negative correlation with vegetation (r = −0.57): green cools.",
+             "15.6 % of the area classified as heat island — a basis for greening plans."] },
+  },
+  {
+    id: "flood", tags: ["de", "dl"], img: "flood-risk", year: "2025",
+    repo: "https://github.com/ayouboihi/Flood_Risk_Assessment",
+    stack: ["Sentinel-1 SAR", "U-Net", "XGBoost", "GitHub Actions"],
+    kpi: [["4", "Datenquellen"], ["U-Net", "SAR-Segmentierung"], ["täglich", "Monitoring"]],
+    de: { place: "Rheintal", title: "Hochwasserrisiko Deutschland",
+      short: "Sentinel-1-Radar, Copernicus-DEM, DWD-Niederschlag und Pegelonline in einer Pipeline — mit täglichem automatischem Monitoring.",
+      body: ["Random Forest, XGBoost, LSTM und ein U-Net für die Wasserflächen-Segmentierung in SAR-Bildern.",
+             "Risikokarten in 5 Klassen, Projektion EPSG:25832.",
+             "GitHub Actions aktualisiert die Pegel-Daten jeden Tag automatisch."],
+      note: "Hinweis: Die U-Net-Ergebnisse stammen aus einem Test mit simulierten SAR-Patches; das Training auf echten Sentinel-1-Szenen ist der nächste Schritt." },
+    en: { place: "Rhine Valley", title: "Flood Risk Germany",
+      short: "Sentinel-1 radar, Copernicus DEM, DWD rainfall and Pegelonline in one pipeline — with daily automated monitoring.",
+      body: ["Random Forest, XGBoost, LSTM and a U-Net for water segmentation in SAR images.",
+             "5-class risk maps, projection EPSG:25832.",
+             "GitHub Actions refreshes the gauge data automatically every day."],
+      note: "Note: the U-Net results come from a test on simulated SAR patches; training on real Sentinel-1 scenes is the next step." },
+  },
+  {
+    id: "crop", tags: ["de", "dl"], img: "crop-map", year: "2025",
+    repo: "https://github.com/ayouboihi/crop-mapping-bavaria",
+    stack: ["Sentinel-2", "LSTM", "Keras"],
+    kpi: [["6", "Aufnahmen 2023"], ["4", "Klassen"], ["LSTM", "2 Schichten"]],
+    de: { place: "Bayern", title: "Kulturartenkartierung Bayern",
+      short: "Eine Sentinel-2-NDVI-Zeitreihe (März–September 2023) und ein LSTM unterscheiden Winterweizen, Mais, Grünland und Sonstiges.",
+      body: ["Bänder B04/B08 → NDVI an 6 Terminen; jedes Pixel ist eine Zeitreihe.",
+             "Zweischichtiges LSTM lernt die phänologischen Kurven der Kulturen."],
+      note: "Hinweis: Die Trainingslabels sind regelbasiert aus NDVI-Schwellen abgeleitet. Ein Abgleich mit InVeKoS-Feldblockdaten würde das Modell validieren." },
+    en: { place: "Bavaria", title: "Crop Type Mapping Bavaria",
+      short: "A Sentinel-2 NDVI time series (March–September 2023) and an LSTM separate winter wheat, maize, grassland and other.",
+      body: ["Bands B04/B08 → NDVI on 6 dates; each pixel is a time series.",
+             "A two-layer LSTM learns the phenological curves of the crops."],
+      note: "Note: training labels are rule-based from NDVI thresholds. Matching with InVeKoS (IACS) parcel data would validate the model." },
+  },
+  {
+    id: "fire", tags: ["ma"], img: "fire-risk", year: "2025",
+    repo: "https://github.com/ayouboihi/wildfirerisk-rif",
+    stack: ["Sentinel-2", "Random Forest", "NBR/NDWI"],
+    kpi: [["~1000 km²", "Fläche"], ["16.1 %", "extremes Risiko"], ["3", "Indizes"]],
+    de: { place: "Rif, Marokko", title: "Waldbrandrisiko Rif-Gebirge",
+      short: "NDVI, NBR und NDWI aus Sentinel-2 (Sept. 2023) speisen einen Random Forest, der das Waldbrandrisiko in vier Klassen kartiert.",
+      body: ["Vegetationszustand, Trockenheit und Feuchte als Prädiktoren.",
+             "Validierung visuell mit dokumentierten Bränden 2023 (Sterne in der Karte)."],
+      note: "Hinweis: Die Risikoklassen für das Training sind regelbasiert definiert." },
+    en: { place: "Rif, Morocco", title: "Wildfire Risk Rif Mountains",
+      short: "NDVI, NBR and NDWI from Sentinel-2 (Sept 2023) feed a Random Forest that maps wildfire risk in four classes.",
+      body: ["Vegetation condition, dryness and moisture as predictors.",
+             "Visual check against documented 2023 fires (stars on the map)."],
+      note: "Note: the training risk classes are rule-based." },
+  },
+  {
+    id: "ndvi", tags: ["de"], img: "ndvi-change", year: "2025",
+    repo: "https://github.com/ayouboihi/ndvi-change-detection",
+    stack: ["Sentinel-2", "Change Detection", "GeoPandas"],
+    kpi: [["0.394→0.415", "mittl. NDVI"], ["29.1 %", "verbessert"], ["22.5 %", "verschlechtert"]],
+    de: { place: "Bayern", title: "Vegetations-Änderung Bayern 2022→2023",
+      short: "Vergleich der August-NDVI 2022 und 2023 nach dem Dürresommer 2022: Wo hat sich die Vegetation erholt, wo nicht?",
+      body: ["Differenzbild und Klassifikation in verbessert / stabil / verschlechtert.",
+             "29,1 % der Fläche verbessert, 22,5 % verschlechtert."] },
+    en: { place: "Bavaria", title: "Vegetation Change Bavaria 2022→2023",
+      short: "August NDVI 2022 vs. 2023 after the 2022 drought summer: where did vegetation recover, and where not?",
+      body: ["Difference image and classification into improved / stable / degraded.",
+             "29.1 % of the area improved, 22.5 % degraded."] },
+  },
+  {
+    id: "grace", tags: ["ma", "dl"], img: "grace", year: "2023",
+    stack: ["GRACE", "GEE", "LSTM/GRU", "SVM"],
+    kpi: [["GRACE", "Satellit"], ["4", "Modelltypen"], ["CRSA", "UM6P"]],
+    de: { place: "Oum Er-Rbia, Marokko", title: "Grundwasserspeicher Oum Er-Rbia (Masterarbeit)",
+      short: "Vorhersage der Grundwasserspeicher-Änderung aus GRACE, TRMM, MODIS und ERA5 mit LSTM, GRU, SVM und MLP — am CRSA der UM6P.",
+      body: ["Daten aus Google Earth Engine, Zeitreihen-Aufbereitung und Modellvergleich.",
+             "Grundlage für das Wassermanagement in einem der wichtigsten Einzugsgebiete Marokkos."] },
+    en: { place: "Oum Er-Rbia, Morocco", title: "Groundwater Storage Oum Er-Rbia (Master thesis)",
+      short: "Prediction of groundwater storage change from GRACE, TRMM, MODIS and ERA5 using LSTM, GRU, SVM and MLP — at CRSA, UM6P.",
+      body: ["Data from Google Earth Engine, time-series preparation and model comparison.",
+             "A basis for water management in one of Morocco's key river basins."] },
+  },
+  {
+    id: "landfill", tags: ["ma"], img: "landfill", year: "2024",
+    stack: ["ArcGIS", "MCDA", "AHP"],
+    kpi: [["MCDA", "Methode"], ["GIS", "Eignungskarte"]],
+    de: { place: "Béni Mellal-Khénifra", title: "Standortsuche Deponie (GIS-MCDA)",
+      short: "Multikriterielle Eignungsanalyse für einen Deponiestandort: Hangneigung, Gewässer, Siedlungen, Straßen, Geologie.",
+      body: ["Gewichtung der Kriterien und Überlagerung in ArcGIS zu einer Eignungskarte."] },
+    en: { place: "Béni Mellal-Khénifra", title: "Landfill Site Selection (GIS-MCDA)",
+      short: "Multi-criteria suitability analysis for a landfill: slope, water, settlements, roads, geology.",
+      body: ["Weighted criteria overlaid in ArcGIS into a suitability map."] },
+  },
+  {
+    id: "aviris", tags: ["ma"], img: "aviris", year: "2023",
+    stack: ["ENVI", "Python", "Hyperspektral"],
+    kpi: [["AVIRIS", "Sensor"], ["224", "Bänder"]],
+    de: { place: "Fallstudie", title: "Hyperspektrale Mineralkartierung (AVIRIS)",
+      short: "Mineralkartierung aus AVIRIS-Hyperspektraldaten mit ENVI und Python (Spektralanalyse, Klassifikation).",
+      body: ["Vorverarbeitung, Spektralbibliotheken und Klassifikation der Mineralien."] },
+    en: { place: "Case study", title: "Hyperspectral Mineral Mapping (AVIRIS)",
+      short: "Mineral mapping from AVIRIS hyperspectral data with ENVI and Python (spectral analysis, classification).",
+      body: ["Pre-processing, spectral libraries and mineral classification."] },
+  },
+  {
+    id: "watershed", tags: ["ma"], img: "watershed", year: "2023",
+    stack: ["ArcGIS", "DEM", "Hydrology"],
+    kpi: [["~38 000 km²", "Einzugsgebiet"], ["0–4500 m", "Höhenstufen"]],
+    de: { place: "Oum Er-Rbia, Marokko", title: "Charakterisierung Einzugsgebiet Oum Er-Rbia (GIS)",
+      short: "Topografische, hydrologische, hypsometrische und morphometrische Analyse des Einzugsgebiets Oum Er-Rbia mit GIS und digitalen Höhenmodellen.",
+      body: ["Abgrenzung des Einzugsgebiets, Gewässernetz nach Strahler-Ordnung, Hangneigung, Exposition und Schummerung aus dem DEM.",
+             "Hypsometrische Kurve und Flächenanteile nach Höhenstufen (0–4500 m).",
+             "Grundlage für Wasserressourcen-Management und Umweltplanung."] },
+    en: { place: "Oum Er-Rbia, Morocco", title: "Oum Er-Rbia Watershed Characterization (GIS)",
+      short: "Topographic, hydrological, hypsometric and morphometric analysis of the Oum Er-Rbia watershed with GIS and digital elevation models.",
+      body: ["Watershed delineation, Strahler stream network, slope, aspect and hillshade from the DEM.",
+             "Hypsometric curve and area shares by elevation band (0–4500 m).",
+             "A basis for water resource management and environmental planning."] },
+  },
+  {
+    id: "modis", tags: ["ma"], img: "modis", year: "2022",
+    stack: ["MODIS", "GEE", "Python", "NDVI"],
+    kpi: [["2002–2022", "Zeitreihe"], ["NDVI", "Index"]],
+    de: { place: "Tassaout, Marokko", title: "MODIS-Vegetationsmonitoring & Klima",
+      short: "Zeitreihenanalyse von MODIS-NDVI (2002–2022) im oberen Tassaout, um die Reaktion der Vegetation auf Klimabedingungen zu verfolgen.",
+      body: ["NDVI-Zeitreihen pro Pixel und pro Bild (Mittel, Minimum, Maximum, Standardabweichung).",
+             "Saisonale und mehrjährige Trends, Differenzbilder und Streudiagramme zwischen Jahren.",
+             "Verknüpfung mit Klimadaten (Temperatur, Niederschlag); Verarbeitung in Google Earth Engine und Python."] },
+    en: { place: "Tassaout, Morocco", title: "MODIS Vegetation Monitoring & Climate",
+      short: "Time-series analysis of MODIS NDVI (2002–2022) in the upper Tassaout to track how vegetation responds to climate.",
+      body: ["NDVI time series per pixel and per image (mean, min, max, standard deviation).",
+             "Seasonal and inter-annual trends, difference images and year-to-year scatter plots.",
+             "Linked with climate data (temperature, precipitation); processed in Google Earth Engine and Python."] },
+  },
+];
+
+/* card thumbnails (cropped); the modal shows the full figure */
+const THUMBS = { gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
+
+/* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
+const SKILLS = [
+  { ico: "🛰️", de: "Fernerkundung", en: "Remote Sensing", items: ["Satellite Image Processing", "Image Classification", "Change Detection", "Hyperspectral Analysis", "Multispectral Processing", "Time-Series Analysis", "Spectral Indices (NDVI, NBR, NDWI)", "Land Surface Temperature", "SAR (Sentinel-1)", "Cloud Masking", "Automated Data Download"] },
+  { ico: "🧠", de: "Data Science & Machine Learning", en: "Data Science & Machine Learning", items: ["Statistics & Mathematics", "Machine Learning", "Deep Learning", "LSTM / GRU", "U-Net (CNN)", "Random Forest", "XGBoost", "SVR", "Feature Engineering", "Exploratory Data Analysis", "Data Cleaning", "Model Evaluation & Validation", "Data Visualization"] },
+  { ico: "🗺️", de: "GIS-Software & Tools", en: "GIS Software & Tools", items: ["ArcGIS Pro", "QGIS", "ENVI", "Agisoft Metashape", "Leica Geosystems", "Jupyter", "VS Code", "Google Colab", "Geospatial APIs", "Git & GitHub", "GitHub Actions"] },
+  { ico: "🐍", de: "Programmierung & Bibliotheken", en: "Programming & Libraries", items: ["Python", "R", "MATLAB", "JavaScript", "SQL / PostgreSQL", "NumPy", "Pandas", "GeoPandas", "Rasterio", "GDAL", "xarray", "Scikit-learn", "TensorFlow / Keras", "Matplotlib", "Seaborn"] },
+  { ico: "🌍", de: "Satellitendaten-Plattformen", en: "Satellite Data Platforms", items: ["Google Earth Engine", "Copernicus Data Space", "USGS Earth Explorer", "NASA Earthdata", "Copernicus Climate Data Store (ERA5)", "Sentinel Hub (EO Browser, API)", "AWS Open Data Registry", "NOAA CLASS", "NSIDC", "NASA SEDAC", "DWD Open Data", "Field Data Collection"] },
+  { ico: "💧", de: "Forschungsthemen", en: "Research Themes", items: ["Hydrological Modelling", "Hydrogeological Analysis", "Groundwater Monitoring (GRACE)", "Land Use / Land Cover Change", "Watershed & River Basin Studies", "Drought & Water Scarcity", "Flood Risk", "Urban Heat Islands"] },
+];
+function renderSkills() {
+  $("#skillGrid").innerHTML = SKILLS.map(g => `<div class="skill-card reveal">
+    <div class="skill-head"><span class="skill-ico">${g.ico}</span><h3>${g[lang]}</h3><span class="skill-n">${g.items.length}</span></div>
+    <div class="chips">${g.items.map(s => `<span>${s}</span>`).join("")}</div></div>`).join("");
+}
+
+/* ---------- Experience & education ---------- */
+const EXPERIENCE = [
+  { date: "02/2024 – 05/2024", org: "Upwork · Fiverr (Freelance, remote)",
+    de: ["Freelance GIS & Geodaten", "Hydrologische Daten über APIs und Fernerkundungsplattformen erfasst und bereinigt; individuelle GIS-Karten mit ArcGIS Pro und ENVI für Kunden erstellt."],
+    en: ["Freelance GIS & geodata", "Collected and cleaned hydrological data via APIs and remote sensing platforms; produced custom GIS maps with ArcGIS Pro and ENVI for clients."] },
+  { date: "12/2023 – 02/2024", org: "Data4Earth — Université Sultan Moulay Slimane",
+    de: ["GIS-Standortanalyse Deponie", "Multikriterielle Eignungsanalyse (MCDA) in der Region Béni Mellal-Khénifra mit ArcGIS und QGIS."],
+    en: ["GIS-based landfill site selection", "Multi-criteria suitability analysis (MCDA) in the Béni Mellal-Khénifra region with ArcGIS and QGIS."] },
+  { date: "02/2023 – 08/2023", org: "CRSA — Mohammed VI Polytechnic University (UM6P)",
+    de: ["Research Assistant – Grundwasservorhersage", "Grundwasser-Vorhersage im Einzugsgebiet Oum Er-Rbia mit GRACE, Google Earth Engine sowie ML- und DL-Modellen."],
+    en: ["Research Assistant – Groundwater Forecasting", "Groundwater forecasting in the Oum Er-Rbia basin with GRACE, Google Earth Engine and ML/DL models."] },
+  { date: "08/2022 – 10/2022", org: "CRSA — UM6P",
+    de: ["Research Assistant – Grundwasservorhersage", "ML-Modelle zur Vorhersage von Grundwasserschwankungen aus hydrologischen und Satellitendaten."],
+    en: ["Research Assistant – Groundwater Forecasting", "ML models forecasting groundwater fluctuations from hydrological and satellite data."] },
+  { date: "07/2021 – 12/2021", org: "CAPEP Sebou-Bouregreg",
+    de: ["Praktikum Topografie", "Vermessung und Bauüberwachung beim Wasserverbund Sebou-Bouregreg."],
+    en: ["Topography internship", "Surveying and works monitoring on the Sebou-Bouregreg water interconnection."] },
+  { date: "04/2021 – 06/2021", org: "Data4Earth",
+    de: ["Praktikum GNSS", "GNSS-Messungen und Datenverarbeitung."],
+    en: ["GNSS internship", "GNSS measurements and data processing."] },
+];
+const EDUCATION = [
+  { date: "09/2023 – 06/2025", org: "FST Béni Mellal — Université Sultan Moulay Slimane",
+    de: ["Promotionsstudium Fernerkundung & hydrologische Modellierung", "Forschung zu Grundwasserspeicher-Änderungen mit GRACE/GRACE-FO, Machine Learning, Deep Learning und hydrologischen Modellen in einem großen Flusseinzugsgebiet Marokkos."],
+    en: ["PhD studies in Remote Sensing & Hydrological Modelling", "Research on groundwater storage change using GRACE/GRACE-FO, machine learning, deep learning and hydrological models in a major Moroccan river basin."] },
+  { date: "2021 – 2023", org: "FST Béni Mellal — Université Sultan Moulay Slimane",
+    de: ["Master Umweltgeomatik (Environmental Geomatics)", "Von der ZAB als gleichwertig mit einem deutschen Master bewertet. Masterarbeit am CRSA (UM6P)."],
+    en: ["Master in Environmental Geomatics", "Rated by the ZAB as equivalent to a German master's degree. Thesis at CRSA (UM6P)."] },
+  { date: "2020 – 2021", org: "FST Béni Mellal",
+    de: ["Licence (Bachelor) Geomatik & Raumplanung", ""],
+    en: ["Bachelor in Geomatics & Territorial Management", ""] },
+  { date: "2017 – 2020", org: "FST Béni Mellal",
+    de: ["DEUST MIPC (Mathematik, Informatik, Physik, Chemie)", ""],
+    en: ["DEUST MIPC (Maths, CS, Physics, Chemistry)", ""] },
+  { date: "2016 – 2017", org: "Lycée Annasr, Bradia",
+    de: ["Abitur (Baccalauréat) Physik & Chemie", ""],
+    en: ["Baccalaureate in Physical & Chemical Sciences", ""] },
+];
+
+/* ---------- Languages (level 0–100 for the bar) ---------- */
+const LANGS = [
+  { de: ["Deutsch", "B2 · C1 in Vorbereitung"], en: ["German", "B2 · C1 in progress"], v: 72, todo: true },
+  { de: ["Englisch", "C1 · Oxford Placement Test"], en: ["English", "C1 · Oxford Placement Test"], v: 85 },
+  { de: ["Französisch", "fließend"], en: ["French", "fluent"], v: 85, todo: true },
+  { de: ["Arabisch", "Muttersprache"], en: ["Arabic", "native"], v: 100 },
+];
+
+/* ---------- Certificates (status: "done" | "prog") ---------- */
+const CERTS = [
+  { ico: "🛰️", status: "done", pdf: "assets/certs/nasa-arset-air-quality.pdf",
+    de: ["Fundamentals of Remote Sensing for Air Quality Applications", "NASA ARSET · Dezember 2026"],
+    en: ["Fundamentals of Remote Sensing for Air Quality Applications", "NASA ARSET · December 2026"] },
+  { ico: "🌍", status: "done", pdf: "assets/certs/esri-imagery-remote-sensing.pdf",
+    de: ["Getting Started with Imagery and Remote Sensing", "Esri Training · Dezember 2026"],
+    en: ["Getting Started with Imagery and Remote Sensing", "Esri Training · December 2026"] },
+  { ico: "🗺️", status: "done", pdf: "assets/certs/esri-spatial-analysis.pdf",
+    de: ["Getting Started with Spatial Analysis", "Esri Training · Dezember 2026"],
+    en: ["Getting Started with Spatial Analysis", "Esri Training · December 2026"] },
+  { ico: "☁️", status: "done", pdf: "assets/certs/aws-cloud-practitioner-essentials.pdf",
+    de: ["AWS Cloud Practitioner Essentials", "AWS Training & Certification · Dezember 2026"],
+    en: ["AWS Cloud Practitioner Essentials", "AWS Training & Certification · December 2026"] },
+  { ico: "📘", status: "done", pdf: "assets/certs/oxford-placement-test.pdf",
+    de: ["Oxford Placement Test Englisch — C1", "Oxford University Press · Juni 2026 · Use of English B2"],
+    en: ["Oxford Placement Test English — C1", "Oxford University Press · June 2026 · Use of English B2"] },
+  { ico: "🗣️", status: "prog",
+    de: ["Deutsch C1", "Prüfung in Vorbereitung"],
+    en: ["German C1", "Exam in preparation"] },
+];
+
+/* ---------- UI strings ---------- */
+const I18N = {
+  de: {
+    "intro.chip": "Erdbeobachtung · GIS · KI für Wasser",
+    "intro.sub": "Geomatics Engineer, der Satellitendaten, GIS und Machine Learning in Antworten für Wasser, Klima und Städte verwandelt.",
+    "intro.cta": "Portfolio öffnen", "intro.hint": "Maus bewegen, um den Orbit zu steuern",
+    "nav.home": "Start", "nav.about": "Über mich", "nav.skills": "Skills", "skills.eyebrow": "02 — Skills", "skills.title": "Kompetenzen", "nav.projects": "Projekte", "nav.experience": "Erfahrung", "nav.credentials": "Zertifikate", "nav.contact": "Kontakt",
+    "hero.tag": "Deutschland", "hero.avail": "Ab sofort verfügbar · bundesweit mobil", "hero.hello": "Hallo, ich bin", "hero.talk": "Kontakt", "badge": "ab sofort verfügbar · bundesweit mobil · ",
+    "hero.chip": "Geomatics Engineer · Fernerkundung · ML",
+    "hero.title": "Erdbeobachtung &amp; KI für <em>Wasser &amp; Klima</em>",
+    "hero.lead": "Ich verbinde Satellitendaten (Sentinel, Landsat, GRACE), GIS und Machine Learning, um Grundwasser, Hitze, Hochwasser und Landnutzung messbar zu machen.",
+    "hero.c1k": "ZAB-Anerkennung", "hero.c1v": "Master Umweltgeomatik — gleichwertig mit einem deutschen Master",
+    "hero.c2k": "Verfügbarkeit", "hero.c2v": "Ab sofort · bundesweit mobil · Remote möglich",
+    "hero.cta1": "Projekte ansehen", "hero.cv": "Lebenslauf anfordern",
+    "stat.1": "Open-Source-Projekte auf GitHub", "stat.2": "ML/DL-Modelle in einem Vergleich (RF bis GRU)",
+    "stat.3": "km² Rheintal im Hochwasser-Modell", "stat.4": "Länder als Untersuchungsgebiet: Deutschland & Marokko",
+    "about.eyebrow": "01 — Über mich", "about.title": "Vom Pixel zur Entscheidung.",
+    "about.p1": "Am Center for Remote Sensing Applications (CRSA) der UM6P habe ich Grundwasserstände mit GRACE-Satellitendaten und Machine Learning vorhergesagt. Seitdem baue ich End-to-End-Pipelines: Daten über APIs laden (Copernicus, DWD, ERA5, Google Earth Engine), verarbeiten, modellieren und als Karten oder Dashboards zeigen.",
+    "about.p2": "Heute lebe ich in Deutschland, vertiefe mein Deutsch (C1) und arbeite an eigenen Projekten über deutsche Regionen: Hitzeinseln in Mannheim, Kulturarten in Bayern, Hochwasserrisiko am Rhein. Ich suche eine Stelle in Fernerkundung, GIS oder Geodaten — in Forschung, Behörde oder Unternehmen.",
+    "skills.rs": "Fernerkundung", "skills.eng": "Daten &amp; Engineering",
+    "proj.eyebrow": "03 — Projekte", "proj.title": "Ausgewählte Arbeiten",
+    "f.all": "Alle", "f.de": "Deutschland", "f.ma": "Marokko", "f.dl": "Deep Learning",
+    "exp.eyebrow": "04 — Erfahrung", "exp.title": "Berufserfahrung", "edu.eyebrow": "05 — Ausbildung", "edu.title": "Ausbildung",
+    "cred.eyebrow": "06 — Anerkennung, Sprachen &amp; Zertifikate", "cred.title": "Nachweise",
+    "zab.k": "Zeugnisbewertung der ZAB (KMK)",
+    "zab.t": "Master „Environmental Geomatics“ — gleichwertig mit einem deutschen Masterabschluss",
+    "zab.p": "Zeugnisbewertung vom 04.08.2026: Master Sciences et Techniques „Géomatique Environnementale“ (Université Sultan Moulay Slimane) entspricht einem deutschen Hochschulabschluss auf Master-Ebene und berechtigt zur Promotion. Digital verifizierbar über die ZAB, Bescheid auf Anfrage.",
+    "lang.title": "Sprachen", "cert.title": "Zertifikate &amp; Weiterbildung",
+    "contact.eyebrow": "07 — Kontakt", "contact.title": "Lassen Sie uns über <em>Ihre Geodaten</em> sprechen.",
+    "contact.lead": "Offen für Festanstellung, wissenschaftliche Mitarbeit und Trainee-Programme — in ganz Deutschland oder remote.",
+    "contact.mail": "E-Mail schreiben", "foot.top": "Nach oben ↑",
+    "m.code": "Code auf GitHub", "m.open": "Details", "st.done": "erhalten", "st.prog": "läuft",
+    "cv.subject": "Anfrage Lebenslauf — Ayoub Oihi",
+  },
+  en: {
+    "intro.chip": "Earth observation · GIS · AI for water",
+    "intro.sub": "Geomatics engineer turning satellite data, GIS and machine learning into answers for water, climate and cities.",
+    "intro.cta": "Enter the portfolio", "intro.hint": "Move the mouse to steer the orbit",
+    "nav.home": "Home", "nav.about": "About", "nav.skills": "Skills", "skills.eyebrow": "02 — Skills", "skills.title": "Skills &amp; tools", "nav.projects": "Projects", "nav.experience": "Experience", "nav.credentials": "Credentials", "nav.contact": "Contact",
+    "hero.tag": "Germany", "hero.avail": "Available now · open to relocate in Germany", "hero.hello": "Hi, I am", "hero.talk": "Let's talk", "badge": "available now · open to relocate · ",
+    "hero.chip": "Geomatics engineer · Remote sensing · ML",
+    "hero.title": "Earth Observation &amp; AI for <em>Water &amp; Climate</em>",
+    "hero.lead": "I combine satellite data (Sentinel, Landsat, GRACE), GIS and machine learning to measure groundwater, heat, floods and land use.",
+    "hero.c1k": "ZAB recognition", "hero.c1v": "Master in Environmental Geomatics — equivalent to a German master's",
+    "hero.c2k": "Availability", "hero.c2v": "Available now · anywhere in Germany · remote OK",
+    "hero.cta1": "See projects", "hero.cv": "Request my CV",
+    "stat.1": "open-source projects on GitHub", "stat.2": "ML/DL models in one benchmark (RF to GRU)",
+    "stat.3": "km² of Rhine Valley in the flood model", "stat.4": "study countries: Germany & Morocco",
+    "about.eyebrow": "01 — About", "about.title": "From pixel to decision.",
+    "about.p1": "At the Center for Remote Sensing Applications (CRSA), UM6P, I predicted groundwater levels with GRACE satellite data and machine learning. Since then I build end-to-end pipelines: pull data via APIs (Copernicus, DWD, ERA5, Google Earth Engine), process, model, and show it as maps or dashboards.",
+    "about.p2": "Today I live in Germany, I'm taking my German to C1, and I work on my own projects about German regions: heat islands in Mannheim, crop types in Bavaria, flood risk on the Rhine. I'm looking for a role in remote sensing, GIS or geodata — in research, public sector or industry.",
+    "skills.rs": "Remote sensing", "skills.eng": "Data &amp; engineering",
+    "proj.eyebrow": "03 — Projects", "proj.title": "Selected work",
+    "f.all": "All", "f.de": "Germany", "f.ma": "Morocco", "f.dl": "Deep learning",
+    "exp.eyebrow": "04 — Experience", "exp.title": "Work experience", "edu.eyebrow": "05 — Education", "edu.title": "Education",
+    "cred.eyebrow": "06 — Recognition, languages &amp; certificates", "cred.title": "Credentials",
+    "zab.k": "ZAB statement of comparability (KMK)",
+    "zab.t": "Master “Environmental Geomatics” — equivalent to a German master's degree",
+    "zab.p": "Statement of 04.08.2026: Master Sciences et Techniques “Géomatique Environnementale” (Université Sultan Moulay Slimane) corresponds to a German university degree at master level and qualifies for doctoral studies. Digitally verifiable via the ZAB, document on request.",
+    "lang.title": "Languages", "cert.title": "Certificates &amp; training",
+    "contact.eyebrow": "07 — Contact", "contact.title": "Let's talk about <em>your geodata</em>.",
+    "contact.lead": "Open to permanent roles, research positions and trainee programmes — anywhere in Germany or remote.",
+    "contact.mail": "Send an e-mail", "foot.top": "Back to top ↑",
+    "m.code": "Code on GitHub", "m.open": "Details", "st.done": "earned", "st.prog": "in progress",
+    "cv.subject": "CV request — Ayoub Oihi",
+  },
+};
+const KPI_EN = { "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
+  "SAR-Segmentierung": "SAR segmentation", "täglich": "daily", "Monitoring": "monitoring", "Aufnahmen 2023": "scenes 2023",
+  "Klassen": "classes", "2 Schichten": "2 layers", "Fläche": "area", "extremes Risiko": "extreme risk", "Indizes": "indices",
+  "mittl. NDVI": "mean NDVI", "verbessert": "improved", "verschlechtert": "degraded", "Satellit": "satellite",
+  "Modelltypen": "model types", "Methode": "method", "Eignungskarte": "suitability map", "Bänder": "bands", "Einzugsgebiet": "watershed", "Höhenstufen": "elevation range", "Zeitreihe": "time series" };
+
+/* =========================================================
+   Logic
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let lang = localStorage.getItem("lang") || ((navigator.language || "de").startsWith("de") ? "de" : "en");
+const t = k => I18N[lang][k] ?? k;
+const kl = s => (lang === "en" ? (KPI_EN[s] || s) : s);
+
+/* ---- theme ---- */
+const root = document.documentElement;
+root.dataset.theme = localStorage.getItem("theme") || "dark";
+$("#themeBtn").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; localStorage.setItem("theme", root.dataset.theme); };
+
+/* ---- links from CONFIG ---- */
+function wireLinks() {
+  $$(".js-linkedin").forEach(a => { if (CONFIG.linkedin) a.href = CONFIG.linkedin; else a.style.display = "none"; });
+  $$(".js-mail").forEach(a => { if (CONFIG.email) a.href = "mailto:" + CONFIG.email; else a.style.display = "none"; });
+  const cv = $(".js-cv");
+  if (CONFIG.cvUrl) { cv.href = CONFIG.cvUrl; cv.target = "_blank"; }
+  else if (CONFIG.email) cv.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(t("cv.subject"))}`;
+  else cv.style.display = "none";
+}
+
+/* ---- typing effect (like the original portfolio) ---- */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ROLES = {
+  de: ["Geomatics Engineer", "Fernerkundung & GIS", "Machine Learning für Geodaten", "Wasser · Klima · Städte"],
+  en: ["Geomatics Engineer", "Remote Sensing & GIS", "Machine Learning for geodata", "Water · Climate · Cities"],
+};
+let typeTimer;
+function startTyping() {
+  clearTimeout(typeTimer);
+  const el = $("#typed"), list = ROLES[lang];
+  if (reduce) { el.textContent = list[0]; return; }
+  let i = 0, j = 0, del = false;
+  (function tick() {
+    const w = list[i];
+    el.textContent = w.slice(0, j);
+    if (!del && j < w.length) { j++; typeTimer = setTimeout(tick, 70); }
+    else if (!del) { del = true; typeTimer = setTimeout(tick, 1600); }
+    else if (j > 0) { j--; typeTimer = setTimeout(tick, 35); }
+    else { del = false; i = (i + 1) % list.length; typeTimer = setTimeout(tick, 300); }
+  })();
+}
+
+/* ---- star field ---- */
+(function stars() {
+  const c = $("#stars"), x = c.getContext("2d");
+  let pts = [];
+  function size() {
+    c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio;
+    const n = Math.round(innerWidth * innerHeight / 9000);
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height,
+      r: (Math.random() * 1.2 + .3) * devicePixelRatio, s: Math.random() * .25 + .05, a: Math.random() * Math.PI * 2 }));
+  }
+  size(); addEventListener("resize", size);
+  (function draw() {
+    x.clearRect(0, 0, c.width, c.height);
+    for (const p of pts) {
+      if (!reduce) { p.y -= p.s * devicePixelRatio; p.a += .02; if (p.y < 0) p.y = c.height; }
+      x.globalAlpha = .35 + .35 * Math.sin(p.a);
+      x.fillStyle = "#c4b5fd"; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  })();
+})();
+
+/* ---- nav: active section ---- */
+const secs = ["home", "about", "skills", "projects", "experience", "credentials", "contact"].map(id => document.getElementById(id));
+const navIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) $$(".nav-links a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+secs.forEach(s => navIO.observe(s));
+$("#burger").onclick = () => { const o = $("#navLinks").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); };
+$$(".nav-links a").forEach(a => a.addEventListener("click", () => $("#navLinks").classList.remove("open")));
+
+/* ---- renderers ---- */
+function renderProjects() {
+  $("#projGrid").innerHTML = PROJECTS.map(p => {
+    const L = p[lang];
+    const img = p.img ? `<div class="proj-img"><img src="assets/img/${THUMBS[p.id] || p.img}.jpg" alt="${L.title}" loading="lazy"></div>` : "";
+    return `<article class="proj reveal ${p.featured ? "featured" : ""}" data-tags="${p.tags.join(" ")}" data-id="${p.id}" tabindex="0">
+      ${img}
+      <div class="proj-body">
+        <div class="proj-meta"><span>${L.place}</span><span>${p.year}</span></div>
+        <h3>${L.title}</h3>
+        <p>${L.short}</p>
+        <div class="tags">${p.stack.map(s => `<span>${s}</span>`).join("")}</div>
+        <div class="kpi">${p.kpi.map(([v, k]) => `<div><b>${v}</b><small>${kl(k)}</small></div>`).join("")}</div>
+      </div></article>`;
+  }).join("");
+  $$(".proj").forEach(card => {
+    card.onclick = () => openModal(card.dataset.id);
+    card.onkeydown = e => { if (e.key === "Enter") openModal(card.dataset.id); };
+    if (!reduce && matchMedia("(hover:hover)").matches) {
+      card.onpointermove = e => {
+        const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)`;
+      };
+      card.onpointerleave = () => card.style.transform = "";
+    }
+  });
+  applyFilter(currentFilter);
+}
+let currentFilter = "all";
+function applyFilter(f) {
+  currentFilter = f;
+  $$(".filter").forEach(b => b.classList.toggle("on", b.dataset.filter === f));
+  $$(".proj").forEach(c => c.classList.toggle("hide", f !== "all" && !c.dataset.tags.split(" ").includes(f)));
+}
+$$(".filter").forEach(b => b.onclick = () => applyFilter(b.dataset.filter));
+
+function renderTimeline(id, list) {
+  $(id).innerHTML = list.map(x => `<li class="reveal"><span class="t-date">${x.date}</span>
+    <h3 class="t-role">${x[lang][0]}</h3><div class="t-org">${x.org}</div>
+    ${x[lang][1] ? `<p class="t-desc">${x[lang][1]}</p>` : ""}</li>`).join("");
+}
+function renderLangs() {
+  $("#langList").innerHTML = LANGS.map(l => `<li${l.todo ? ' class="todo-l"' : ""}><div class="lang-top"><b>${l[lang][0]}</b><span>${l[lang][1]}</span></div>
+    <div class="bar"><i data-v="${l.v}"></i></div></li>`).join("");
+}
+function renderCerts() {
+  $("#certList").innerHTML = CERTS.map(c => `<li class="cert${c.todo ? " todo" : ""}">${c.pdf ? `<a href="${c.pdf}" target="_blank" rel="noopener" style="display:contents">` : ""}<span class="cert-ico">${c.ico}</span>
+    <div><b>${c[lang][0]}</b><small>${c[lang][1]}</small></div><span class="st ${c.status}">${t("st." + c.status)}</span>${c.pdf ? "</a>" : ""}</li>`).join("");
+}
+
+/* ---- modal ---- */
+const modal = $("#modal");
+function openModal(id) {
+  const p = PROJECTS.find(x => x.id === id), L = p[lang];
+  const img = p.img ? `<div class="m-img"><img src="assets/img/${p.img}.jpg" alt="${L.title}"></div>` : "";
+  $("#modalBody").innerHTML = `${img}<div class="m-body">
+    <div class="proj-meta"><span>${L.place}</span><span>${p.year}</span></div>
+    <h3>${L.title}</h3><p>${L.short}</p>
+    <ul>${L.body.map(b => `<li>${b}</li>`).join("")}</ul>
+    ${L.note ? `<div class="note">${L.note}</div>` : ""}
+    <div class="tags">${p.stack.map(s => `<span>${s}</span>`).join("")}</div>
+    ${p.repo ? `<div class="cta-row"><a class="btn btn-amber" href="${p.repo}" target="_blank" rel="noopener">${t("m.code")} →</a></div>` : ""}
+  </div>`;
+  modal.showModal();
+}
+$("#modalClose").onclick = () => modal.close();
+modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+
+/* ---- reveal + counters + bars ---- */
+const revIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  $$(".bar i", e.target).forEach(i => i.style.width = i.dataset.v + "%");
+  $$("[data-count]", e.target).forEach(countUp);
+  revIO.unobserve(e.target);
+}), { threshold: .15 });
+function observeReveals() { $$(".reveal:not(.in), .panel").forEach(el => revIO.observe(el)); }
+function countUp(el) {
+  const end = +el.dataset.count, fmt = n => n.toLocaleString(lang === "de" ? "de-DE" : "en-US");
+  if (reduce) { el.textContent = fmt(end); return; }
+  const t0 = performance.now(), dur = 1400;
+  (function step(now) {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(Math.round(end * e));
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ---- language ---- */
+function applyLang() {
+  root.lang = lang;
+  $("#langBtn").textContent = lang === "de" ? "EN" : "DE";
+  $$("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n).replace(/&amp;/g, "&"));
+  $$("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  startTyping();
+  renderSkills(); renderProjects(); renderTimeline("#expList", EXPERIENCE); renderTimeline("#eduList", EDUCATION); renderLangs(); renderCerts();
+  wireLinks(); observeReveals();
+  // re-fill bars for panels already visible
+  $$(".panel.in .bar i").forEach(i => i.style.width = i.dataset.v + "%");
+}
+$("#langBtn").onclick = () => { lang = lang === "de" ? "en" : "de"; localStorage.setItem("lang", lang); applyLang(); };
+
+$("#year").textContent = new Date().getFullYear();
+applyLang();
