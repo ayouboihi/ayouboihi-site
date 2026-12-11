@@ -274,6 +274,7 @@ const CERTS = [
 /* ---------- UI strings ---------- */
 const I18N = {
   de: {
+    "mail.copied": "E-Mail-Adresse kopiert",
     "intro.chip": "Erdbeobachtung · GIS · KI für Wasser",
     "intro.sub": "Geomatics Engineer, der Satellitendaten, GIS und Machine Learning in Antworten für Wasser, Klima und Städte verwandelt.",
     "intro.cta": "Portfolio öffnen", "intro.hint": "Maus bewegen, um den Orbit zu steuern",
@@ -306,6 +307,7 @@ const I18N = {
     "cv.subject": "Anfrage Lebenslauf — Ayoub Oihi",
   },
   en: {
+    "mail.copied": "Email address copied",
     "intro.chip": "Earth observation · GIS · AI for water",
     "intro.sub": "Geomatics engineer turning satellite data, GIS and machine learning into answers for water, climate and cities.",
     "intro.cta": "Enter the portfolio", "intro.hint": "Move the mouse to steer the orbit",
@@ -361,12 +363,37 @@ $("#themeBtn").onclick = () => { root.dataset.theme = root.dataset.theme === "da
 /* ---- links from CONFIG ---- */
 function wireLinks() {
   $$(".js-linkedin").forEach(a => { if (CONFIG.linkedin) a.href = CONFIG.linkedin; else a.style.display = "none"; });
-  $$(".js-mail").forEach(a => { if (CONFIG.email) a.href = "mailto:" + CONFIG.email; else a.style.display = "none"; });
+  $$(".js-mail").forEach(a => { if (CONFIG.email) { a.href = "mailto:" + CONFIG.email; a.title = CONFIG.email; } else a.style.display = "none"; });
   const cv = $(".js-cv");
   if (CONFIG.cvUrl) { cv.href = CONFIG.cvUrl; cv.target = "_blank"; }
   else if (CONFIG.email) cv.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(t("cv.subject"))}`;
   else cv.style.display = "none";
 }
+
+/* ---- e-mail button: copy the address and show a toast ---- */
+(function copyMail() {
+  const toast = document.createElement("div");
+  toast.className = "toast"; toast.setAttribute("role", "status"); toast.setAttribute("aria-live", "polite");
+  document.body.appendChild(toast);
+  let hideTimer;
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest(".js-mail");
+    if (!a || !CONFIG.email) return;
+    e.preventDefault();
+    copyText(CONFIG.email).then(() => {
+      toast.innerHTML = `<b>✓ ${t("mail.copied")}</b><span>${CONFIG.email}</span>`;
+      toast.classList.add("show");
+      clearTimeout(hideTimer); hideTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    });
+  });
+})();
 
 /* ---- typing effect (like the original portfolio) ---- */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
