@@ -275,6 +275,7 @@ const CERTS = [
 const I18N = {
   de: {
     "mail.copied": "E-Mail-Adresse kopiert",
+    "foot.privacy": "Datenschutz",
     "intro.chip": "Erdbeobachtung · GIS · KI für Wasser",
     "intro.sub": "Geomatics Engineer, der Satellitendaten, GIS und Machine Learning in Antworten für Wasser, Klima und Städte verwandelt.",
     "intro.cta": "Portfolio öffnen", "intro.hint": "Maus bewegen, um den Orbit zu steuern",
@@ -308,6 +309,7 @@ const I18N = {
   },
   en: {
     "mail.copied": "Email address copied",
+    "foot.privacy": "Privacy",
     "intro.chip": "Earth observation · GIS · AI for water",
     "intro.sub": "Geomatics engineer turning satellite data, GIS and machine learning into answers for water, climate and cities.",
     "intro.cta": "Enter the portfolio", "intro.hint": "Move the mouse to steer the orbit",
