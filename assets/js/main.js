@@ -6,7 +6,7 @@
 const CONFIG = {
   email: "ayouboihi9@gmail.com",
   linkedin: "https://www.linkedin.com/in/ayoub-oihi-0580a5229/",
-  cvUrl: "assets/cv/Ayoub_Oihi_CV.pdf",
+  cv: { de: "assets/cv/Ayoub_Oihi_Lebenslauf.pdf", en: "assets/cv/Ayoub_Oihi_CV.pdf" },
 };
 
 /* ---------- Orbit gallery tiles (intro) ---------- */
@@ -305,7 +305,7 @@ const I18N = {
     "hero.lead": "Ich verbinde Satellitendaten (Sentinel, Landsat, GRACE), GIS und Machine Learning, um Grundwasser, Hitze, Hochwasser und Landnutzung messbar zu machen.",
     "hero.c1k": "ZAB-Anerkennung", "hero.c1v": "Master Umweltgeomatik — gleichwertig mit einem deutschen Master",
     "hero.c2k": "Verfügbarkeit", "hero.c2v": "Ab sofort · bundesweit mobil · Remote möglich",
-    "hero.cta1": "Projekte ansehen", "hero.cv": "Lebenslauf anfordern",
+    "hero.cta1": "Projekte ansehen", "hero.cv": "Lebenslauf ansehen", "cv.pick": "Sprache wählen",
     "stat.1": "Open-Source-Projekte auf GitHub", "stat.2": "ML/DL-Modelle in einem Vergleich (RF bis GRU)",
     "stat.3": "km² Rheintal im Hochwasser-Modell", "stat.4": "Länder als Untersuchungsgebiet: Deutschland & Marokko",
     "about.eyebrow": "01 — Über mich", "about.title": "Vom Pixel zur Entscheidung.",
@@ -339,7 +339,7 @@ const I18N = {
     "hero.lead": "I combine satellite data (Sentinel, Landsat, GRACE), GIS and machine learning to measure groundwater, heat, floods and land use.",
     "hero.c1k": "ZAB recognition", "hero.c1v": "Master in Environmental Geomatics — equivalent to a German master's",
     "hero.c2k": "Availability", "hero.c2v": "Available now · anywhere in Germany · remote OK",
-    "hero.cta1": "See projects", "hero.cv": "Request my CV",
+    "hero.cta1": "See projects", "hero.cv": "View CV", "cv.pick": "Choose a language",
     "stat.1": "open-source projects on GitHub", "stat.2": "ML/DL models in one benchmark (RF to GRU)",
     "stat.3": "km² of Rhine Valley in the flood model", "stat.4": "study countries: Germany & Morocco",
     "about.eyebrow": "01 — About", "about.title": "From pixel to decision.",
@@ -385,11 +385,22 @@ $("#themeBtn").onclick = () => { root.dataset.theme = root.dataset.theme === "da
 function wireLinks() {
   $$(".js-linkedin").forEach(a => { if (CONFIG.linkedin) a.href = CONFIG.linkedin; else a.style.display = "none"; });
   $$(".js-mail").forEach(a => { if (CONFIG.email) { a.href = "mailto:" + CONFIG.email; a.title = CONFIG.email; } else a.style.display = "none"; });
-  const cv = $(".js-cv");
-  if (CONFIG.cvUrl) { cv.href = CONFIG.cvUrl; cv.target = "_blank"; }
-  else if (CONFIG.email) cv.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(t("cv.subject"))}`;
-  else cv.style.display = "none";
+  $(".js-cv-de").href = CONFIG.cv.de;
+  $(".js-cv-en").href = CONFIG.cv.en;
 }
+
+/* ---- CV button: pick German or English, then open that PDF ---- */
+(function cvPicker() {
+  const btn = $(".js-cv"), menu = $("#cvMenu");
+  const open = on => {
+    menu.hidden = !on; btn.setAttribute("aria-expanded", on); btn.classList.toggle("open", on);
+    if (on) $("a", menu).focus();
+  };
+  btn.addEventListener("click", e => { e.stopPropagation(); open(menu.hidden); });
+  $$("a", menu).forEach(a => a.addEventListener("click", () => open(false)));
+  document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) open(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { open(false); btn.focus(); } });
+})();
 
 /* ---- e-mail button: copy the address and show a toast ---- */
 (function copyMail() {
