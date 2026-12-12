@@ -20,6 +20,25 @@ const TILES_UNUSED = [
 /* ---------- Projects ---------- */
 const PROJECTS = [
   {
+    id: "forest", tags: ["de", "dl"], featured: true, img: "forest", year: "2026",
+    repo: "https://github.com/ayouboihi/forest-dieback-germany",
+    demo: "https://ayouboihi.github.io/forest-dieback-germany/",
+    stack: ["Sentinel-2", "PyTorch LSTM", "Random Forest", "XGBoost + SHAP", "DWD", "Leaflet"],
+    kpi: [["1411 km²", "Wald analysiert"], ["0.73", "F1 (LSTM)"], ["60 %", "Verlust Harz"]],
+    de: { place: "6 Mittelgebirge", title: "Waldsterben 2.0: Waldverlust 2018–2025",
+      short: "Jahr des Waldverlusts in 20 m Auflösung aus Sentinel-2-Zeitreihen für sechs Mittelgebirge, mit Deep Learning kartiert und mit SHAP erklärt.",
+      body: ["Sommerkomposite aus Sentinel-2 (10 Bänder, 2017–2025) für 1.411 km² Wald; Wolkenmaskierung und Korrektur des Baseline-04.00-Offsets.",
+             "Bidirektionales LSTM vs. Random Forest, validiert Region für Region (Leave-one-region-out): LSTM F1 0,73, kartierte Verlustfläche 99 % der Referenz.",
+             "Ergebnis: Harz 60 % und Sauerland 41 % Waldverlust; eine zweite Welle 2023–2024 im Thüringer Wald, Schwarzwald und Bayerischen Wald.",
+             "Treiber-Analyse (XGBoost + SHAP, AUC 0,74): Ausbreitung aus der Nachbarschaft (Borkenkäfer), dichte Fichtenbestände und Höhenlagen von 250–700 m."] },
+    en: { place: "6 German low-mountain regions", title: "Waldsterben 2.0: Forest Loss 2018–2025",
+      short: "Year of forest loss at 20 m from Sentinel-2 time series for six German low-mountain regions, mapped with deep learning and explained with SHAP.",
+      body: ["Sentinel-2 summer composites (10 bands, 2017–2025) for 1,411 km² of forest; cloud masking and correction of the baseline 04.00 offset.",
+             "Bidirectional LSTM vs. Random Forest, validated region by region (leave-one-region-out): LSTM F1 0.73, mapped loss area 99 % of the reference.",
+             "Result: Harz lost 60 % and Sauerland 41 % of its forest; a second wave hit the Thuringian, Black and Bavarian Forests in 2023–2024.",
+             "Driver analysis (XGBoost + SHAP, AUC 0.74): spread from neighbouring stands (bark beetle), dense spruce stands and elevations of 250–700 m."] },
+  },
+  {
     id: "gw", tags: ["de", "dl"], featured: true, img: "gw-compare", year: "2025",
     repo: "https://github.com/ayouboihi/groundwater_prediction",
     stack: ["Python", "TensorFlow", "XGBoost", "DWD", "ERA5"],
@@ -185,7 +204,7 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { forest: "tiles/forest-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
@@ -304,7 +323,7 @@ const I18N = {
     "contact.eyebrow": "07 — Kontakt", "contact.title": "Lassen Sie uns über <em>Ihre Geodaten</em> sprechen.",
     "contact.lead": "Offen für Festanstellung, wissenschaftliche Mitarbeit und Trainee-Programme — in ganz Deutschland oder remote.",
     "contact.mail": "E-Mail schreiben", "foot.top": "Nach oben ↑",
-    "m.code": "Code auf GitHub", "m.open": "Details", "st.done": "erhalten", "st.prog": "läuft",
+    "m.code": "Code auf GitHub", "m.demo": "Interaktive Karte", "m.open": "Details", "st.done": "erhalten", "st.prog": "läuft",
     "cv.subject": "Anfrage Lebenslauf — Ayoub Oihi",
   },
   en: {
@@ -338,11 +357,11 @@ const I18N = {
     "contact.eyebrow": "07 — Contact", "contact.title": "Let's talk about <em>your geodata</em>.",
     "contact.lead": "Open to permanent roles, research positions and trainee programmes — anywhere in Germany or remote.",
     "contact.mail": "Send an e-mail", "foot.top": "Back to top ↑",
-    "m.code": "Code on GitHub", "m.open": "Details", "st.done": "earned", "st.prog": "in progress",
+    "m.code": "Code on GitHub", "m.demo": "Interactive map", "m.open": "Details", "st.done": "earned", "st.prog": "in progress",
     "cv.subject": "CV request — Ayoub Oihi",
   },
 };
-const KPI_EN = { "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
+const KPI_EN = { "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
   "SAR-Segmentierung": "SAR segmentation", "täglich": "daily", "Monitoring": "monitoring", "Aufnahmen 2023": "scenes 2023",
   "Klassen": "classes", "2 Schichten": "2 layers", "Fläche": "area", "extremes Risiko": "extreme risk", "Indizes": "indices",
   "mittl. NDVI": "mean NDVI", "verbessert": "improved", "verschlechtert": "degraded", "Satellit": "satellite",
@@ -511,7 +530,7 @@ function openModal(id) {
     <ul>${L.body.map(b => `<li>${b}</li>`).join("")}</ul>
     ${L.note ? `<div class="note">${L.note}</div>` : ""}
     <div class="tags">${p.stack.map(s => `<span>${s}</span>`).join("")}</div>
-    ${p.repo ? `<div class="cta-row"><a class="btn btn-amber" href="${p.repo}" target="_blank" rel="noopener">${t("m.code")} →</a></div>` : ""}
+    ${p.repo || p.demo ? `<div class="cta-row">${p.demo ? `<a class="btn btn-amber" href="${p.demo}" target="_blank" rel="noopener">${t("m.demo")} →</a>` : ""}${p.repo ? `<a class="btn ${p.demo ? "btn-ghost" : "btn-amber"}" href="${p.repo}" target="_blank" rel="noopener">${t("m.code")} →</a>` : ""}</div>` : ""}
   </div>`;
   modal.showModal();
 }
