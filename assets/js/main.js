@@ -39,7 +39,26 @@ const PROJECTS = [
              "Driver analysis (XGBoost + SHAP, AUC 0.74): spread from neighbouring stands (bark beetle), dense spruce stands and elevations of 250–700 m."] },
   },
   {
-    id: "gw", tags: ["de", "dl"], featured: true, img: "gw-compare", year: "2025",
+    id: "gwdrought", tags: ["de", "dl"], featured: true, img: "gwdrought", year: "2026",
+    repo: "https://github.com/ayouboihi/groundwater-drought-germany",
+    demo: "https://ayouboihi.github.io/groundwater-drought-germany/",
+    stack: ["GRACE / GRACE-FO", "PyTorch LSTM", "XGBoost", "Ridge", "Mann-Kendall + FDR", "Leaflet"],
+    kpi: [["3207", "Messstellen"], ["31 %", "signifikant fallend"], ["r 0.85", "Nowcast-Validierung"]],
+    de: { place: "ganz Deutschland", title: "Grundwasser-Dürre in Deutschland 1991–2026",
+      short: "3.207 Grundwassermessstellen und GRACE-Satellitengravimetrie: Trends, Dürrejahre, Deep Learning und ein Nowcast über das Ende der Messreihen hinaus.",
+      body: ["Standardisierter Grundwasserindex (SGI) für 3.207 Messstellen aus allen Bundesländern (GEMS-GER, 1991–2022) und GRACE-Wasserspeicher (GFZ COST-G, 2002–2026).",
+             "Trends mit Theil-Sen und Mann-Kendall inkl. FDR-Korrektur: 31 % der Messstellen fallen seit 2002 signifikant, nur 2 % steigen; 2019, 2020 und 2022 sind die trockensten Jahre seit 1991.",
+             "Globales LSTM mit und ohne GRACE: Wo die Satelliten messen, verbessert GRACE die Vorhersage (Dürre 2019–2022: NSE 0,48 → 0,51); die Missionslücke 2017/18 wird explizit behandelt.",
+             "Nowcast 2023–2026 aus GRACE, validiert an den ungesehenen Dürrejahren (r = 0,85): Erholung 2024, erneut 52 % der Messstellen in Dürre 2026. Erkenntnis: Baum-Modelle extrapolieren nicht."] },
+    en: { place: "all of Germany", title: "Groundwater Drought in Germany 1991–2026",
+      short: "3,207 monitoring wells and GRACE satellite gravimetry: trends, drought years, deep learning and a nowcast beyond the end of the well records.",
+      body: ["Standardized Groundwater Index (SGI) for 3,207 wells in every federal state (GEMS-GER, 1991–2022) and GRACE water storage (GFZ COST-G, 2002–2026).",
+             "Theil-Sen and Mann-Kendall trends with FDR correction: 31 % of wells fall significantly since 2002, only 2 % rise; 2019, 2020 and 2022 are the driest years since 1991.",
+             "Global LSTM with and without GRACE: where the satellites measured, GRACE improves the prediction (2019–2022 drought: NSE 0.48 → 0.51); the 2017/18 mission gap is handled explicitly.",
+             "Nowcast 2023–2026 from GRACE, validated on the unseen drought years (r = 0.85): recovery in 2024, then 52 % of wells in drought again in 2026. Lesson: tree models do not extrapolate."] },
+  },
+  {
+    id: "gw", tags: ["de", "dl"], img: "gw-compare", year: "2025",
     repo: "https://github.com/ayouboihi/groundwater_prediction",
     stack: ["Python", "TensorFlow", "XGBoost", "DWD", "ERA5"],
     kpi: [["0.90", "R² (GRU)"], ["6", "Modelle"], ["0.52 m", "RMSE"]],
@@ -204,7 +223,7 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { forest: "tiles/forest-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
@@ -361,7 +380,7 @@ const I18N = {
     "cv.subject": "CV request — Ayoub Oihi",
   },
 };
-const KPI_EN = { "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
+const KPI_EN = { "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
   "SAR-Segmentierung": "SAR segmentation", "täglich": "daily", "Monitoring": "monitoring", "Aufnahmen 2023": "scenes 2023",
   "Klassen": "classes", "2 Schichten": "2 layers", "Fläche": "area", "extremes Risiko": "extreme risk", "Indizes": "indices",
   "mittl. NDVI": "mean NDVI", "verbessert": "improved", "verschlechtert": "degraded", "Satellit": "satellite",
