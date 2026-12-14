@@ -20,6 +20,25 @@ const TILES_UNUSED = [
 /* ---------- Projects ---------- */
 const PROJECTS = [
   {
+    id: "forestrisk", tags: ["de", "dl"], featured: true, img: "forestrisk", year: "2026",
+    repo: "https://github.com/ayouboihi/forest-risk-germany",
+    demo: "https://ayouboihi.github.io/forest-risk-germany/",
+    stack: ["Hansen GFC", "MODIS", "GRACE", "DWD", "XGBoost + SHAP", "PyTorch ConvLSTM", "Leaflet"],
+    kpi: [["700k", "Waldzellen à 500 m"], ["55 %", "Verlust in Top-10 %"], ["r 0.90", "EFDA-Validierung"]],
+    de: { place: "ganz Deutschland", title: "Wo stirbt der Wald nächstes Jahr? Prognose 2026",
+      short: "Bundesweite Ein-Jahres-Prognose des Waldverlusts auf einem 500-m-Raster: Ensemble aus XGBoost und ConvLSTM mit Satelliten-, Klima- und Schwerefelddaten.",
+      body: ["Zielgröße: Anteil des stehenden Waldes, der im Folgejahr verloren geht (Hansen GFC 2001–2025), für ≈ 700.000 Waldzellen à 500 m in ganz Deutschland.",
+             "48 Merkmale, die Ende des Vorjahres bekannt sind: Verlustgeschichte und Nachbarschaft (1,5–7,5 km), DWD-Klimaanomalien, MODIS (NDVI, NBR, LST), GRACE-Wasserspeicher, Gelände und Boden.",
+             "Getestet an den Borkenkäferjahren 2019–2025 mit Modellen, die nur bis 2018 trainiert wurden: Das Ensemble schlägt die Persistenz (räumlicher Block-Bootstrap); die 10 % riskantesten Wälder enthalten 55 % des Verlusts im Folgejahr.",
+             "Unabhängig validiert mit dem European Forest Disturbance Atlas (r = 0,90). Prognose 2026: höchstes Risiko in Thüringen. Wissenschaftlicher Artikel in Vorbereitung."] },
+    en: { place: "all of Germany", title: "Where Will Germany's Forest Die Next Year? Forecast 2026",
+      short: "National one-year-ahead forecast of forest loss on a 500 m grid: an XGBoost + ConvLSTM ensemble driven by satellite, climate and gravimetry data.",
+      body: ["Target: the share of the standing forest lost in the following year (Hansen GFC 2001–2025), for ≈ 700,000 forest cells of 500 m across Germany.",
+             "48 features known at the end of the previous year: loss history and neighbourhood (1.5–7.5 km), DWD climate anomalies, MODIS (NDVI, NBR, LST), GRACE water storage, terrain and soil.",
+             "Tested on the bark-beetle years 2019–2025 with models trained only up to 2018: the ensemble beats persistence (spatial block bootstrap); the 10 % of forest at highest risk holds 55 % of next year's loss.",
+             "Independently validated against the European Forest Disturbance Atlas (r = 0.90). 2026 forecast: highest risk in Thuringia. Scientific paper in preparation."] },
+  },
+  {
     id: "forest", tags: ["de", "dl"], featured: true, img: "forest", year: "2026",
     repo: "https://github.com/ayouboihi/forest-dieback-germany",
     demo: "https://ayouboihi.github.io/forest-dieback-germany/",
@@ -223,7 +242,7 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
@@ -380,7 +399,7 @@ const I18N = {
     "cv.subject": "CV request — Ayoub Oihi",
   },
 };
-const KPI_EN = { "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
+const KPI_EN = { "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
   "SAR-Segmentierung": "SAR segmentation", "täglich": "daily", "Monitoring": "monitoring", "Aufnahmen 2023": "scenes 2023",
   "Klassen": "classes", "2 Schichten": "2 layers", "Fläche": "area", "extremes Risiko": "extreme risk", "Indizes": "indices",
   "mittl. NDVI": "mean NDVI", "verbessert": "improved", "verschlechtert": "degraded", "Satellit": "satellite",
