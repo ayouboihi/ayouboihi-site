@@ -20,6 +20,25 @@ const TILES_UNUSED = [
 /* ---------- Projects ---------- */
 const PROJECTS = [
   {
+    id: "urbanheat", tags: ["de", "dl"], featured: true, img: "urbanheat", year: "2026",
+    repo: "https://github.com/ayouboihi/urban-heat-2030",
+    demo: "https://ayouboihi.github.io/urban-heat-2030/",
+    stack: ["Landsat 8/9", "ESA WorldCover", "GHSL", "Zensus 2022", "XGBoost + SHAP", "PyTorch U-Net", "CMIP6", "Leaflet"],
+    kpi: [["78", "Großstädte à 100 m"], ["R² 0.90", "Test an neuen Städten"], ["10.1 M", "Menschen > 5 K"]],
+    de: { place: "78 deutsche Großstädte", title: "Urban Heat 2030: Hitzeinseln und Hitzerisiko aller Großstädte",
+      short: "Sommerliche Oberflächen-Hitzeinsel und Hitzerisiko auf einem 100-m-Raster für alle 78 Städte über 100.000 Einwohner (26 Mio. Menschen), mit Szenario 2030 aus zehn CMIP6-Modellen.",
+      body: ["Hitzeinsel aus 3.813 Landsat-8/9-Szenen (Juni–August 2013–2025), gemessen gegen grünes Ackerland und Grünland im Umland und pro Szene höhenkorrigiert; bevölkerungsgewichtet mit dem Zensus 2022.",
+             "XGBoost und U-Net (PyTorch) mit 29 Merkmalen (Landbedeckung, Bebauung, Gelände, Stadtklima), getestet an Städten, die das Modell nie gesehen hat: R² 0,90 für das Ensemble. Abgeglichen mit der DWD-UHI-Karte (Spearman 0,64).",
+             "2030: Zehn CMIP6-Modelle (SSP2-4.5 und SSP5-8.5) bringen mehr Hitzetage, die Landbedeckung ändert die Hitzeinsel dagegen kaum (+0,015 K). 10 % mehr Baumkronen im heißesten Fünftel jeder Stadt senken die Zahl der Menschen über 5 K von 10,2 auf 9,1 Mio.",
+             "Unsicherheit der Klimamodelle und Sensitivität des Risikoindex offen ausgewiesen; die Städte mit dem höchsten Risiko (Mannheim, Ludwigshafen, Karlsruhe) sind in allen Modellen dieselben. Interaktive Karte aller 78 Städte; Artikel in Vorbereitung."] },
+    en: { place: "78 German cities", title: "Urban Heat 2030: Heat Islands and Heat Risk in All Large German Cities",
+      short: "Summer surface urban heat island and heat risk on a 100 m grid for all 78 cities above 100,000 inhabitants (26 M people), with a 2030 scenario from ten CMIP6 models.",
+      body: ["Heat island from 3,813 Landsat 8/9 scenes (June–August 2013–2025), measured against green cropland and grassland around each city and corrected for elevation scene by scene; population-weighted with the 2022 census.",
+             "XGBoost and a U-Net (PyTorch) on 29 features (land cover, built form, terrain, city climate), tested on cities the model never saw: R² 0.90 for the ensemble. Checked against the DWD heat-island map (Spearman 0.64).",
+             "2030: ten CMIP6 models (SSP2-4.5 and SSP5-8.5) add hot days, while land-cover change barely moves the heat island (+0.015 K). 10 % more tree canopy in the hottest fifth of each city cuts the residents above 5 K from 10.2 to 9.1 million.",
+             "Climate-model uncertainty and index sensitivity reported openly; the highest-risk cities (Mannheim, Ludwigshafen, Karlsruhe) are the same under every model. Interactive map of all 78 cities; paper in preparation."] },
+  },
+  {
     id: "forestrisk", tags: ["de", "dl"], featured: true, img: "forestrisk", year: "2026",
     repo: "https://github.com/ayouboihi/forest-risk-germany",
     demo: "https://ayouboihi.github.io/forest-risk-germany/",
@@ -242,7 +261,7 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
@@ -399,7 +418,7 @@ const I18N = {
     "cv.subject": "CV request — Ayoub Oihi",
   },
 };
-const KPI_EN = { "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
+const KPI_EN = { "Großstädte à 100 m": "large cities at 100 m", "Test an neuen Städten": "test on unseen cities", "Menschen > 5 K": "people > 5 K", "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
   "SAR-Segmentierung": "SAR segmentation", "täglich": "daily", "Monitoring": "monitoring", "Aufnahmen 2023": "scenes 2023",
   "Klassen": "classes", "2 Schichten": "2 layers", "Fläche": "area", "extremes Risiko": "extreme risk", "Indizes": "indices",
   "mittl. NDVI": "mean NDVI", "verbessert": "improved", "verschlechtert": "degraded", "Satellit": "satellite",
