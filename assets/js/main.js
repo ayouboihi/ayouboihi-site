@@ -20,6 +20,25 @@ const TILES_UNUSED = [
 /* ---------- Projects ---------- */
 const PROJECTS = [
   {
+    id: "flashdrought", tags: ["de", "dl"], featured: true, img: "flashdrought", year: "2026",
+    repo: "https://github.com/ayouboihi/flash-drought-germany",
+    demo: "https://ayouboihi.github.io/flash-drought-germany/",
+    stack: ["DWD Bodenfeuchte", "HYRAS", "Thünen + Regionalstatistik", "XGBoost + SHAP", "PyTorch", "CMIP6", "Leaflet"],
+    kpi: [["1 km", "Ackerland 1991–2025"], ["38 → 51 %", "Saisons mit Flash Drought (Mais)"], ["×2", "Dürreverluste bis 2050"]],
+    de: { place: "ganz Deutschland", title: "Flash Droughts und Ernteerträge in Deutschland",
+      short: "Schnell einsetzende Dürren (Flash Droughts) auf dem gesamten deutschen Ackerland auf 1 km, 1991–2025, ihr Einfluss auf die Erträge von 396 Kreisen und ein Ausblick bis 2050 mit sechs CMIP6-Modellen.",
+      body: ["Flash Droughts aus täglicher DWD-Bodenfeuchte (0–60 cm unter Winterweizen und Mais) auf 345.000 Ackerzellen à 1 km: Absturz vom 40. auf das 20. Perzentil innerhalb von 20 Tagen. Unter Mais stieg der Anteil der betroffenen Saisons von 38 % (1991–2007) auf 51 % (2008–2025), die Zeit in Flash Drought verdoppelte sich (13 → 27 Tage).",
+             "XGBoost mit SHAP für Winterweizen, Wintergerste, Raps und Silomais (Thünen und Regionalstatistik, 1991–2025), mit Wetter und Bodenfeuchte je Entwicklungsstadium aus DWD-Phänologie. Mais: R² 0,35 für nie gesehene Jahre, nationale Schwankungen r = 0,87.",
+             "Hauptergebnis: Bei gleicher Trockenheit und Hitze in der Blüte bringt ein schneller Dürrebeginn keine zusätzlichen Verluste (gematchter Vergleich, Bootstrap; Ablation ohne Geschwindigkeits-Merkmale). Entscheidend ist, wie trocken es im empfindlichen Stadium wird.",
+             "Ausblick: PyTorch-Bodenwasser-Emulator (Test 2021–2025 r = 0,97) mit sechs CMIP6-Modellen. Bis 2050 (SSP2-4.5) verdoppelt sich die schwere Trockenheit im empfindlichen Stadium und damit die Dürreverluste (Silomais 2,1 → 4,6 % pro Jahr). Interaktive Karte aller Kreise; Artikel in Vorbereitung."] },
+    en: { place: "all of Germany", title: "Flash Droughts and Crop Yields in Germany",
+      short: "Fast-onset droughts (flash droughts) on all German cropland at 1 km, 1991–2025, their effect on yields in 396 districts, and an outlook to 2050 from six CMIP6 models.",
+      body: ["Flash droughts from daily DWD root-zone soil moisture (0–60 cm under winter wheat and maize) on 345,000 cropland cells of 1 km: a fall from the 40th to the 20th percentile within 20 days. Under maize the share of affected seasons rose from 38 % (1991–2007) to 51 % (2008–2025), and the time in flash drought doubled (13 → 27 days).",
+             "XGBoost with SHAP for winter wheat, winter barley, rapeseed and silage maize (Thünen and Regionalstatistik, 1991–2025), with weather and soil moisture per crop stage from DWD phenology. Maize: R² 0.35 on unseen years, national swings r = 0.87.",
+             "Main finding: at equal dryness and heat during flowering, a fast onset adds no extra loss (matched comparison with bootstrap; ablation without onset-speed features). What matters is how dry the sensitive stage gets.",
+             "Outlook: a PyTorch soil-water emulator (test 2021–2025 r = 0.97) driven by six CMIP6 models. By 2050 (SSP2-4.5) severe dryness in the sensitive stage doubles, and so do drought losses (silage maize 2.1 → 4.6 % per year). Interactive map of all districts; paper in preparation."] },
+  },
+  {
     id: "urbanheat", tags: ["de", "dl"], featured: true, img: "urbanheat", year: "2026",
     repo: "https://github.com/ayouboihi/urban-heat-2030",
     demo: "https://ayouboihi.github.io/urban-heat-2030/",
@@ -261,7 +280,7 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
