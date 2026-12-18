@@ -20,6 +20,25 @@ const TILES_UNUSED = [
 /* ---------- Projects ---------- */
 const PROJECTS = [
   {
+    id: "methane", tags: ["dl"], featured: true, img: "methane", year: "2026",
+    repo: "https://github.com/ayouboihi/methane-super-emitters",
+    demo: "https://ayouboihi.github.io/methane-super-emitters/",
+    stack: ["Sentinel-2", "Carbon Mapper", "HITRAN", "PyTorch U-Net", "STAC", "Leaflet"],
+    kpi: [["4.743", "Plumes mit Sentinel-2-Szene ≤ 3 h"], ["5 t/h", "Grenze, ruhige Szenen (synthetisch)"], ["1 / 236", "Quellen über der Grenze"]],
+    de: { place: "Europa und Mittelmeerraum", title: "Methan-Super-Emitter mit Sentinel-2",
+      short: "Wie groß muss eine Methanfahne sein, damit Sentinel-2 sie erkennt? Ein U-Net, geprüft an Carbon-Mapper-Fahnen und angewendet auf 236 Quellen in Europa und im Mittelmeerraum.",
+      body: ["4.743 Methanfahnen von Carbon Mapper wurden mit Sentinel-2-Szenen innerhalb von 3 Stunden verknüpft. Training, Validierung und Test sind räumlich getrennt; Europa und der Mittelmeerraum blieben vollständig außerhalb des Trainings.",
+             "Das U-Net (PyTorch) lernt aus realen Fahnenformen, die über HITRAN-Absorptionslinien in fahnenfreie Szenen eingesetzt werden. Vergleich mit der klassischen Multi-Band-Multi-Pass-Methode bei 5 % Fehlalarmen.",
+             "Hauptergebnis: Die Nachweisgrenze hängt stark vom Untergrund ab. Synthetische Fahnen werden in ruhigen, meist ariden Szenen ab etwa 5 t/h zur Hälfte erkannt, in mittleren ab 17 t/h, in unruhigen bis 80 t/h nicht zuverlässig. Von 28 ausgewerteten realen Fahnen ab 5 t/h wurden 8 erkannt, zu wenige für eine genaue Grenze.",
+             "73 % der 236 Quellen liegen in unruhigen Szenen, der Median beträgt etwa 1 t/h. Nur an einer Quelle liegt die größte beobachtete Fahne über der Grenze dieser Methode. Interaktive Karte; Artikel in Vorbereitung."] },
+    en: { place: "Europe and the Mediterranean", title: "Methane Super-Emitters with Sentinel-2",
+      short: "How large must a methane plume be for Sentinel-2 to see it? A U-Net checked against Carbon Mapper plumes and applied to 236 sources in Europe and the Mediterranean.",
+      body: ["4,743 Carbon Mapper methane plumes were matched with Sentinel-2 scenes taken within 3 hours. Training, validation and test are split by region; Europe and the Mediterranean were held out of training completely.",
+             "The U-Net (PyTorch) learns from real plume shapes inserted into plume-free scenes using HITRAN absorption lines, and is compared with the classic multi-band multi-pass method at a 5 % false-alarm rate.",
+             "Main finding: the detection limit depends strongly on the surface. Half of the synthetic plumes are detected at about 5 t/h in quiet, mostly arid scenes and at 17 t/h in medium ones; in noisy scenes detection is unreliable up to 80 t/h. Of 28 evaluated real plumes of at least 5 t/h, 8 were flagged, too few for a precise limit.",
+             "73 % of the 236 sources sit in noisy scenes and the median source emits about 1 t/h. At only one source does the largest observed plume exceed the limit of this method. Interactive map; paper in preparation."] },
+  },
+  {
     id: "flashdrought", tags: ["de", "dl"], featured: true, img: "flashdrought", year: "2026",
     repo: "https://github.com/ayouboihi/flash-drought-germany",
     demo: "https://ayouboihi.github.io/flash-drought-germany/",
@@ -280,7 +299,7 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
