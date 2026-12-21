@@ -407,10 +407,70 @@ const CERTS = [
     en: ["German C1", "Exam in preparation"] },
 ];
 
+/* ---------- Case study: one project step by step. To show another project, replace this object and the two pictures. ---------- */
+const CASE = {
+  demo: "https://ayouboihi.github.io/ground-motion-rhineland/", repo: "https://github.com/ayouboihi/ground-motion-rhineland",
+  imgs: ["assets/img/case-own.jpg", "assets/img/case-official.jpg"],
+  legend: ["#ff9a80", "#d9553f", "#93402f", "#4c5362", "#5aa7ff"],
+  de: {
+    title: "Sinkt der Boden an den Tagebauen, und warum?",
+    lead: "Ein Projekt Schritt für Schritt: Bodensenkung rund um Hambach, Garzweiler und Inden, gemessen mit Satellitenradar.",
+    caps: ["Eigene Berechnung aus Sentinel-1, 2021–2024", "Amtliche Daten: Bodenbewegungskataster NRW, 2021–2025"],
+    legend: ["sinkt mehr als 20 mm pro Jahr", "10 bis 20 mm", "3 bis 10 mm", "stabil (±3 mm)", "steigt mehr als 3 mm"],
+    steps: [
+      ["Frage", "32 mm", "So viel sinkt der Boden an der schnellsten Stelle pro Jahr. Wo passiert das, und hängt es mit dem Grundwasser zusammen?"],
+      ["Daten", "1.381", "Sentinel-1-Interferogramme, dazu 1.135 Grundwassermessstellen und das amtliche Kataster. Alles offen verfügbar."],
+      ["Problem", "18 mm", "Über Äckern zeigte das Radar bis zu dieser Senkung pro Jahr, die es nicht gibt. Ursache ist die Vegetation. Lösung: nur Flächen mit stabilem Signal und längere Bildabstände."],
+      ["Prüfung", "80 %", "der Pixel in nicht verwendeten Testgebieten weichen höchstens 2 mm pro Jahr von den amtlichen Daten ab. Vor der Korrektur einer großräumigen Neigung waren es 55 %."],
+      ["Entscheidung", "3 → 1", "Trendlinie, XGBoost und LSTM lagen bei der 12-Monats-Prognose fast gleichauf (0,68 und je 0,65 mm Fehler gegenüber den geglätteten amtlichen Daten). Ich habe das einfachste Modell genommen."],
+      ["Grenzen", "6 von 40", "Nur an so vielen Messstellen mit starker Senkung fällt das Wasser deutlich. Die offenen Daten erklären die stärksten Senkungen also nicht."],
+    ] },
+  en: {
+    title: "Is the ground sinking near the mines, and why?",
+    lead: "One project step by step: sinking ground around Hambach, Garzweiler and Inden, measured with satellite radar.",
+    caps: ["Own calculation from Sentinel-1, 2021–2024", "Official data: ground-motion register NRW, 2021–2025"],
+    legend: ["sinks more than 20 mm per year", "10 to 20 mm", "3 to 10 mm", "stable (±3 mm)", "rises more than 3 mm"],
+    steps: [
+      ["Question", "32 mm", "This is how much the ground sinks per year at the fastest spot. Where does it happen, and is it linked to groundwater?"],
+      ["Data", "1,381", "Sentinel-1 interferograms, plus 1,135 groundwater wells and the official register. All openly available."],
+      ["Problem", "18 mm", "Over farmland, the radar showed up to this much sinking per year that is not real. Vegetation causes it. Solution: only areas with a stable signal, and longer gaps between images."],
+      ["Check", "80 %", "of pixels in unused test areas differ by at most 2 mm per year from the official data. Before correcting a large-scale tilt it was 55 %."],
+      ["Decision", "3 → 1", "A trend line, XGBoost and an LSTM were almost equal in the 12-month forecast (errors of 0.68 mm and 0.65 mm each against the smoothed official data). I took the simplest model."],
+      ["Limits", "6 of 40", "Only this many wells with fast sinking show clearly falling water. So the open data do not explain the fastest sinking."],
+    ] },
+};
+
+/* ---------- Research (status: "study" | "thesis" | "prep") ---------- */
+const RESEARCH = [
+  { status: "thesis", date: "2023",
+    de: ["Groundwater storage prediction using machine learning &amp; deep learning tools: a case study of the Oum Er-Rbia watershed", "Vorhersage des Wasserspeichers aus GRACE-, Niederschlags-, Schnee- und Klimadaten von 2002 bis 2021. Acht Modelle im Vergleich, von linearer Regression bis LSTM. Das neuronale Netz MLP erreichte R² = 0,71 im Testzeitraum 2013–2021, die einfache Regression 0,70. Center for Remote Sensing Applications (CRSA), UM6P."],
+    en: ["Groundwater storage prediction using machine learning &amp; deep learning tools: a case study of the Oum Er-Rbia watershed", "Predicting water storage from GRACE, rainfall, snow and climate data, 2002 to 2021. Eight models compared, from linear regression to LSTM. The MLP neural network reached R² = 0.71 in the test period 2013–2021, simple regression 0.70. Center for Remote Sensing Applications (CRSA), UM6P."] },
+  { status: "study", date: "2023–2025",
+    de: ["Veränderung des Grundwasserspeichers in einem marokkanischen Flusseinzugsgebiet", "GRACE-Satellitendaten, Machine Learning und hydrologische Modelle. Université Sultan Moulay Slimane, Béni Mellal."],
+    en: ["Groundwater storage change in a Moroccan river basin", "GRACE satellite data, machine learning and hydrological models. Sultan Moulay Slimane University, Béni Mellal."] },
+  { status: "prep", date: "2026", repo: "https://github.com/ayouboihi/urban-heat-2030",
+    de: ["Hitze in 78 deutschen Großstädten: Modell mit 100 m Auflösung, geprüft an unbekannten Städten", "Oberflächen-Hitzeinseln heute und Hitzerisiko um 2030."],
+    en: ["Heat in 78 large German cities: a 100 m model tested on unseen cities", "Surface heat islands today and heat risk around 2030."] },
+  { status: "prep", date: "2026", repo: "https://github.com/ayouboihi/methane-super-emitters",
+    de: ["Wie groß muss eine Methanfahne sein, damit Sentinel-2 sie erkennt?", "Nachweisgrenzen eines U-Net und ihre Bedeutung für Europa."],
+    en: ["How large must a methane plume be for Sentinel-2 to see it?", "Detection limits of a U-Net and what they mean for Europe."] },
+  { status: "prep", date: "2026", repo: "https://github.com/ayouboihi/flash-drought-germany",
+    de: ["Flash Droughts auf deutschen Ackerflächen und ihre Wirkung auf Erträge", "Dauer, Geschwindigkeit und Ertragsverluste."],
+    en: ["Flash droughts on German cropland and their effect on yields", "Duration, onset speed and yield losses."] },
+];
+
 /* ---------- UI strings ---------- */
 const I18N = {
   de: {
     "mail.copied": "E-Mail-Adresse kopiert",
+    "nav.research": "Forschung", "case.eyebrow": "04 — Fallstudie", "res.eyebrow": "05 — Forschung", "res.title": "Forschung &amp; Publikationen",
+    "res.lead": "Die Manuskripte sind in Arbeit und noch nicht begutachtet. Code und Karten sind bereits offen.",
+    "rs.study": "Promotionsstudium", "rs.thesis": "Masterarbeit", "rs.prep": "Manuskript in Vorbereitung",
+    "vis.eyebrow": "09 — Vision", "vis.title": "Veränderungen sehen, <em>bevor sie zum Problem werden</em>.",
+    "vis.lead": "Satelliten zeigen, wie sich Wasser, Wälder und Städte verändern. Ich möchte daraus Karten machen, mit denen Kommunen, Behörden und Unternehmen rechtzeitig handeln können.",
+    "vis.1": "Offen", "vis.1d": "Offene Daten nutzen und Code und Methode veröffentlichen, damit andere das Ergebnis nachprüfen können.",
+    "vis.2": "Geprüft", "vis.2d": "Karten an Messungen prüfen, wo immer es möglich ist, und klar sagen, wie sicher sie sind.",
+    "vis.3": "Nützlich", "vis.3d": "Mit der Entscheidung beginnen, die ansteht, und mit einer Karte enden, die man auch ohne GIS-Kenntnisse versteht.",
     "foot.privacy": "Datenschutz",
     "intro.chip": "Erdbeobachtung · GIS · KI für Wasser",
     "intro.sub": "Geomatics Engineer, der Satellitendaten, GIS und Machine Learning in Antworten für Wasser, Klima und Städte verwandelt.",
@@ -432,13 +492,13 @@ const I18N = {
     "skills.rs": "Fernerkundung", "skills.eng": "Daten &amp; Engineering",
     "proj.eyebrow": "03 — Projekte", "proj.title": "Ausgewählte Arbeiten",
     "f.all": "Alle", "f.de": "Deutschland", "f.ma": "Marokko", "f.dl": "Deep Learning",
-    "exp.eyebrow": "04 — Erfahrung", "exp.title": "Berufserfahrung", "edu.eyebrow": "05 — Ausbildung", "edu.title": "Ausbildung",
-    "cred.eyebrow": "06 — Anerkennung, Sprachen &amp; Zertifikate", "cred.title": "Nachweise",
+    "exp.eyebrow": "06 — Erfahrung", "exp.title": "Berufserfahrung", "edu.eyebrow": "07 — Ausbildung", "edu.title": "Ausbildung",
+    "cred.eyebrow": "08 — Anerkennung, Sprachen &amp; Zertifikate", "cred.title": "Nachweise",
     "zab.k": "Zeugnisbewertung der ZAB (KMK)",
     "zab.t": "Master „Environmental Geomatics“ — gleichwertig mit einem deutschen Masterabschluss",
     "zab.p": "Zeugnisbewertung vom 04.08.2026: Master Sciences et Techniques „Géomatique Environnementale“ (Université Sultan Moulay Slimane) entspricht einem deutschen Hochschulabschluss auf Master-Ebene und berechtigt zur Promotion. Digital verifizierbar über die ZAB, Bescheid auf Anfrage.",
     "lang.title": "Sprachen", "cert.title": "Zertifikate &amp; Weiterbildung",
-    "contact.eyebrow": "07 — Kontakt", "contact.title": "Lassen Sie uns über <em>Ihre Geodaten</em> sprechen.",
+    "contact.eyebrow": "10 — Kontakt", "contact.title": "Lassen Sie uns über <em>Ihre Geodaten</em> sprechen.",
     "contact.lead": "Offen für Festanstellung, wissenschaftliche Mitarbeit und Trainee-Programme — in ganz Deutschland oder remote.",
     "contact.mail": "E-Mail schreiben", "foot.top": "Nach oben ↑",
     "m.code": "Code auf GitHub", "m.demo": "Interaktive Karte", "m.open": "Details", "st.done": "erhalten", "st.prog": "läuft",
@@ -446,6 +506,14 @@ const I18N = {
   },
   en: {
     "mail.copied": "Email address copied",
+    "nav.research": "Research", "case.eyebrow": "04 — Case study", "res.eyebrow": "05 — Research", "res.title": "Research &amp; publications",
+    "res.lead": "The manuscripts are in progress and not yet peer-reviewed. Code and maps are already open.",
+    "rs.study": "PhD studies", "rs.thesis": "Master's thesis", "rs.prep": "Manuscript in preparation",
+    "vis.eyebrow": "09 — Vision", "vis.title": "See change <em>before it becomes a problem</em>.",
+    "vis.lead": "Satellites show how water, forests and cities are changing. I want to turn that into maps that help municipalities, public authorities and companies act in time.",
+    "vis.1": "Open", "vis.1d": "Use open data and publish code and method, so that others can check the result.",
+    "vis.2": "Checked", "vis.2d": "Test maps against measurements wherever possible, and say clearly how certain they are.",
+    "vis.3": "Useful", "vis.3d": "Start with the decision to be made, and end with a map that people can read without GIS skills.",
     "foot.privacy": "Privacy",
     "intro.chip": "Earth observation · GIS · AI for water",
     "intro.sub": "Geomatics engineer turning satellite data, GIS and machine learning into answers for water, climate and cities.",
@@ -467,13 +535,13 @@ const I18N = {
     "skills.rs": "Remote sensing", "skills.eng": "Data &amp; engineering",
     "proj.eyebrow": "03 — Projects", "proj.title": "Selected work",
     "f.all": "All", "f.de": "Germany", "f.ma": "Morocco", "f.dl": "Deep learning",
-    "exp.eyebrow": "04 — Experience", "exp.title": "Work experience", "edu.eyebrow": "05 — Education", "edu.title": "Education",
-    "cred.eyebrow": "06 — Recognition, languages &amp; certificates", "cred.title": "Credentials",
+    "exp.eyebrow": "06 — Experience", "exp.title": "Work experience", "edu.eyebrow": "07 — Education", "edu.title": "Education",
+    "cred.eyebrow": "08 — Recognition, languages &amp; certificates", "cred.title": "Credentials",
     "zab.k": "ZAB statement of comparability (KMK)",
     "zab.t": "Master “Environmental Geomatics” — equivalent to a German master's degree",
     "zab.p": "Statement of 04.08.2026: Master Sciences et Techniques “Géomatique Environnementale” (Université Sultan Moulay Slimane) corresponds to a German university degree at master level and qualifies for doctoral studies. Digitally verifiable via the ZAB, document on request.",
     "lang.title": "Languages", "cert.title": "Certificates &amp; training",
-    "contact.eyebrow": "07 — Contact", "contact.title": "Let's talk about <em>your geodata</em>.",
+    "contact.eyebrow": "10 — Contact", "contact.title": "Let's talk about <em>your geodata</em>.",
     "contact.lead": "Open to permanent roles, research positions and trainee programmes — anywhere in Germany or remote.",
     "contact.mail": "Send an e-mail", "foot.top": "Back to top ↑",
     "m.code": "Code on GitHub", "m.demo": "Interactive map", "m.open": "Details", "st.done": "earned", "st.prog": "in progress",
@@ -591,7 +659,7 @@ function startTyping() {
 })();
 
 /* ---- nav: active section ---- */
-const secs = ["home", "about", "skills", "projects", "experience", "credentials", "contact"].map(id => document.getElementById(id));
+const secs = ["home", "about", "skills", "projects", "case", "research", "experience", "credentials", "contact"].map(id => document.getElementById(id));
 const navIO = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) $$(".nav-links a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
 }), { rootMargin: "-45% 0px -50% 0px" });
@@ -635,6 +703,17 @@ function applyFilter(f) {
 }
 $$(".filter").forEach(b => b.onclick = () => applyFilter(b.dataset.filter));
 
+function renderCase() {
+  const L = CASE[lang];
+  $("#caseBox").innerHTML = `<h2 class="h2 reveal">${L.title}</h2><p class="sec-lead reveal">${L.lead}</p>
+    <div class="case-figs reveal">${CASE.imgs.map((src, i) => `<figure><img src="${src}" alt="${L.caps[i]}" width="900" height="640" loading="lazy"><figcaption>${L.caps[i]}</figcaption></figure>`).join("")}</div>
+    <ul class="case-key reveal">${L.legend.map((x, i) => `<li><i style="background:${CASE.legend[i]}"></i>${x}</li>`).join("")}</ul>
+    <ol class="case-steps">${L.steps.map(([k, n, d], i) => `<li class="reveal"><span class="mono">${i + 1} · ${k}</span><b>${n}</b><p>${d}</p></li>`).join("")}</ol>
+    <div class="cta-row reveal"><a class="btn btn-amber" href="${CASE.demo}" target="_blank" rel="noopener">${t("m.demo")} →</a><a class="btn btn-ghost" href="${CASE.repo}" target="_blank" rel="noopener">${t("m.code")} →</a></div>`;
+}
+function renderResearch() {
+  $("#resList").innerHTML = RESEARCH.map(x => `<li class="reveal"><span class="mono">${x.date}</span><div><h3>${x[lang][0]}</h3><p>${x[lang][1]}</p>${x.repo ? `<a class="link-cta" href="${x.repo}" target="_blank" rel="noopener">${t("m.code")} →</a>` : ""}</div><span class="st ${x.status === "prep" ? "prog" : "done"}">${t("rs." + x.status)}</span></li>`).join("");
+}
 function renderTimeline(id, list) {
   $(id).innerHTML = list.map(x => `<li class="reveal"><span class="t-date">${x.date}</span>
     <h3 class="t-role">${x[lang][0]}</h3><div class="t-org">${x.org}</div>
@@ -695,7 +774,7 @@ function applyLang() {
   $$("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
   $$(".stats.in [data-count]").forEach(countUp);   // redo numbers in the new language's format
   startTyping();
-  renderSkills(); renderProjects(); renderTimeline("#expList", EXPERIENCE); renderTimeline("#eduList", EDUCATION); renderLangs(); renderCerts();
+  renderSkills(); renderProjects(); renderCase(); renderResearch(); renderTimeline("#expList", EXPERIENCE); renderTimeline("#eduList", EDUCATION); renderLangs(); renderCerts();
   wireLinks(); observeReveals();
   // re-fill bars for panels already visible
   $$(".panel.in .bar i").forEach(i => i.style.width = i.dataset.v + "%");
