@@ -20,6 +20,25 @@ const TILES_UNUSED = [
 /* ---------- Projects ---------- */
 const PROJECTS = [
   {
+    id: "solarroofs", tags: ["de"], featured: true, img: "solarroofs", year: "2026",
+    repo: "https://github.com/ayouboihi/solar-roofs-schwetzingen",
+    demo: "https://ayouboihi.github.io/solar-roofs-schwetzingen/",
+    stack: ["PostGIS", "CityGML LoD2", "DOM1", "PVGIS", "Marktstammdatenregister", "Python", "Leaflet"],
+    kpi: [["131 GWh", "möglicher Ertrag pro Jahr"], ["9 %", "der möglichen Leistung installiert"], ["89 %", "Dachneigung wie im Kataster (±5°)"]],
+    de: { place: "Schwetzingen", title: "Solarpotenzial der Dächer von Schwetzingen",
+      short: "Wie viel Solarstrom könnten die Dächer einer Stadt liefern? Offene Berechnung mit 3D-Gebäudemodellen und PostGIS, Dach für Dach am amtlichen Kataster geprüft.",
+      body: ["Neigung, Ausrichtung und Fläche von 18.000 Dachflächen wurden in PostGIS aus den 3D-Gebäudemodellen (LoD2) des LGL berechnet. Die Verschattung durch Gebäude, Bäume und Gelände stammt aus einem LiDAR-basierten Oberflächenmodell mit 1 m Auflösung.",
+             "Prüfung am Solarkataster der LUBW: Bei 89 % der vergleichbaren Schrägdachflächen weicht die Neigung höchstens 5° ab, bei 98 % die Ausrichtung höchstens 10°. Die Einstrahlung stimmt bei wenig Schatten sehr gut überein (r = 0,97), mit Schatten weniger gut (r = 0,88).",
+             "Ergebnis: rund 152 MWp und 131 GWh pro Jahr, je nach nutzbarem Flächenanteil 103 bis 153 GWh. Das amtliche Kataster kommt auf 127 MWp und 121 GWh. Installiert sind laut Marktstammdatenregister 13,6 MW.",
+             "Grenzen: Die Höhendaten gehen auf eine Befliegung von Januar 2016 zurück; Denkmalschutz und Statik sind nicht berücksichtigt. Die interaktive Karte ist eine Schätzung für die Stadt, keine Beratung für einzelne Häuser."] },
+    en: { place: "Schwetzingen, Germany", title: "Solar Potential of the Roofs of Schwetzingen",
+      short: "How much solar power could the roofs of a town supply? An open calculation with 3D building models and PostGIS, checked roof by roof against the official register.",
+      body: ["Slope, direction and area of 18,000 roof surfaces were calculated in PostGIS from the state's 3D building models (LoD2). Shade from buildings, trees and terrain comes from a LiDAR-based surface model at 1 m resolution.",
+             "Check against the official solar register: among comparable pitched surfaces, the slope differs by at most 5° for 89 % and the direction by at most 10° for 98 %. Sunshine agrees very well where there is little shade (r = 0.97) and less well with shade (r = 0.88).",
+             "Result: about 152 MWp and 131 GWh per year, or 103 to 153 GWh depending on the usable share of the roofs. The official register comes to 127 MWp and 121 GWh. The national register lists 13.6 MW as installed.",
+             "Limits: the height data go back to a survey of January 2016, and building protection and roof strength are not considered. The interactive map is an estimate for the town, not advice for single houses."] },
+  },
+  {
     id: "groundmotion", tags: ["de", "dl"], featured: true, img: "groundmotion", year: "2026",
     repo: "https://github.com/ayouboihi/ground-motion-rhineland",
     demo: "https://ayouboihi.github.io/ground-motion-rhineland/",
@@ -318,7 +337,7 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { solarroofs: "tiles/solarroofs-thumb", groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
@@ -548,7 +567,7 @@ const I18N = {
     "cv.subject": "CV request — Ayoub Oihi",
   },
 };
-const KPI_EN = { "höchstens 2 mm/Jahr Abweichung": "within 2 mm per year", "stärkste Senkung pro Jahr (amtlich)": "fastest sinking per year (official)", "Grundwassermessstellen": "groundwater wells", "Großstädte à 100 m": "large cities at 100 m", "Test an neuen Städten": "test on unseen cities", "Menschen > 5 K": "people > 5 K", "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
+const KPI_EN = { "möglicher Ertrag pro Jahr": "possible yield per year", "der möglichen Leistung installiert": "of the possible power installed", "Dachneigung wie im Kataster (±5°)": "roof slope as in the register (±5°)", "höchstens 2 mm/Jahr Abweichung": "within 2 mm per year", "stärkste Senkung pro Jahr (amtlich)": "fastest sinking per year (official)", "Grundwassermessstellen": "groundwater wells", "Großstädte à 100 m": "large cities at 100 m", "Test an neuen Städten": "test on unseen cities", "Menschen > 5 K": "people > 5 K", "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
   "SAR-Segmentierung": "SAR segmentation", "täglich": "daily", "Monitoring": "monitoring", "Aufnahmen 2023": "scenes 2023",
   "Klassen": "classes", "2 Schichten": "2 layers", "Fläche": "area", "extremes Risiko": "extreme risk", "Indizes": "indices",
   "mittl. NDVI": "mean NDVI", "verbessert": "improved", "verschlechtert": "degraded", "Satellit": "satellite",
