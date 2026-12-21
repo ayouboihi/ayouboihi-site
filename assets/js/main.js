@@ -9,14 +9,6 @@ const CONFIG = {
   cv: { de: "assets/cv/Ayoub_Oihi_Lebenslauf.pdf", en: "assets/cv/Ayoub_Oihi_CV.pdf" },
 };
 
-/* ---------- Orbit gallery tiles (intro) ---------- */
-const TILES_UNUSED = [
-  ["uhi-class", "Hitzeinsel · Mannheim"], ["crop", "Kulturarten · Bayern"], ["fire", "Waldbrandrisiko · Rif"],
-  ["ndvi-chg", "NDVI-Änderung · Schweiz"], ["uhi-lst", "LST · Landsat 9"], ["crop-aug", "Sentinel-2 · Aug 2023"],
-  ["fire-nbr", "NBR · Rif"], ["ndvi23", "NDVI 2023"], ["uhi-ndvi", "NDVI · Mannheim"],
-  ["crop-apr", "Sentinel-2 · Apr 2023"], ["fire-ndwi", "NDWI · Rif"], ["crop-sep", "Sentinel-2 · Sep 2023"],
-];
-
 /* ---------- Projects ---------- */
 const PROJECTS = [
   {
@@ -224,38 +216,6 @@ const PROJECTS = [
       note: "Note: the U-Net results come from a test on simulated SAR patches; training on real Sentinel-1 scenes is the next step." },
   },
   {
-    id: "crop", tags: ["de", "dl"], img: "crop-map", year: "2025",
-    repo: "https://github.com/ayouboihi/crop-mapping-bavaria",
-    stack: ["Sentinel-2", "LSTM", "Keras"],
-    kpi: [["6", "Aufnahmen 2023"], ["4", "Klassen"], ["LSTM", "2 Schichten"]],
-    de: { place: "Bayern", title: "Kulturartenkartierung Bayern",
-      short: "Eine Sentinel-2-NDVI-Zeitreihe (März–September 2023) und ein LSTM unterscheiden Winterweizen, Mais, Grünland und Sonstiges.",
-      body: ["Bänder B04/B08 → NDVI an 6 Terminen; jedes Pixel ist eine Zeitreihe.",
-             "Zweischichtiges LSTM lernt die phänologischen Kurven der Kulturen."],
-      note: "Hinweis: Die Trainingslabels sind regelbasiert aus NDVI-Schwellen abgeleitet. Ein Abgleich mit InVeKoS-Feldblockdaten würde das Modell validieren." },
-    en: { place: "Bavaria", title: "Crop Type Mapping Bavaria",
-      short: "A Sentinel-2 NDVI time series (March–September 2023) and an LSTM separate winter wheat, maize, grassland and other.",
-      body: ["Bands B04/B08 → NDVI on 6 dates; each pixel is a time series.",
-             "A two-layer LSTM learns the phenological curves of the crops."],
-      note: "Note: training labels are rule-based from NDVI thresholds. Matching with InVeKoS (IACS) parcel data would validate the model." },
-  },
-  {
-    id: "fire", tags: ["ma"], img: "fire-risk", year: "2025",
-    repo: "https://github.com/ayouboihi/wildfirerisk-rif",
-    stack: ["Sentinel-2", "Random Forest", "NBR/NDWI"],
-    kpi: [["~1000 km²", "Fläche"], ["16.1 %", "extremes Risiko"], ["3", "Indizes"]],
-    de: { place: "Rif, Marokko", title: "Waldbrandrisiko Rif-Gebirge",
-      short: "NDVI, NBR und NDWI aus Sentinel-2 (Sept. 2023) speisen einen Random Forest, der das Waldbrandrisiko in vier Klassen kartiert.",
-      body: ["Vegetationszustand, Trockenheit und Feuchte als Prädiktoren.",
-             "Validierung visuell mit dokumentierten Bränden 2023 (Sterne in der Karte)."],
-      note: "Hinweis: Die Risikoklassen für das Training sind regelbasiert definiert." },
-    en: { place: "Rif, Morocco", title: "Wildfire Risk Rif Mountains",
-      short: "NDVI, NBR and NDWI from Sentinel-2 (Sept 2023) feed a Random Forest that maps wildfire risk in four classes.",
-      body: ["Vegetation condition, dryness and moisture as predictors.",
-             "Visual check against documented 2023 fires (stars on the map)."],
-      note: "Note: the training risk classes are rule-based." },
-  },
-  {
     id: "ndvi", tags: [], img: "ndvi-change", year: "2025",
     repo: "https://github.com/ayouboihi/ndvi-change-detection",
     stack: ["Sentinel-2", "Change Detection", "GeoPandas"],
@@ -337,7 +297,7 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { solarroofs: "tiles/solarroofs-thumb", groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { solarroofs: "tiles/solarroofs-thumb", groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
@@ -773,7 +733,7 @@ modal.addEventListener("click", e => { if (e.target === modal) modal.close(); })
 const PM_NAMES = {
   solarroofs: ["Solardächer", "Solar roofs"], groundmotion: ["Bodensenkung", "Sinking ground"], methane: ["Methan-Quellen", "Methane sources"], flashdrought: ["Flash Droughts", "Flash droughts"],
   urbanheat: ["Hitze in Großstädten", "Heat in large cities"], forestrisk: ["Waldrisiko 2026", "Forest risk 2026"], forest: ["Waldverlust", "Forest loss"], gwdrought: ["Grundwasser-Dürre", "Groundwater drought"],
-  gw: ["Grundwasser-Vorhersage", "Groundwater prediction"], uhi: ["Hitzeinseln", "Heat islands"], flood: ["Hochwasserrisiko", "Flood risk"], crop: ["Kulturarten", "Crop types"], fire: ["Waldbrandrisiko", "Wildfire risk"],
+  gw: ["Grundwasser-Vorhersage", "Groundwater prediction"], uhi: ["Hitzeinseln", "Heat islands"], flood: ["Hochwasserrisiko", "Flood risk"],
   ndvi: ["Vegetation", "Vegetation"], grace: ["Grundwasserspeicher", "Groundwater storage"], landfill: ["Deponie-Standort", "Landfill site"], aviris: ["Mineralien", "Minerals"], watershed: ["Einzugsgebiet", "Watershed"], modis: ["MODIS-Vegetation", "MODIS vegetation"] };
 let renderMapList = () => {};
 (function projectMap() {
