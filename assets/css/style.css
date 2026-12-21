@@ -415,3 +415,47 @@ em{background:var(--grad);-webkit-background-clip:text;background-clip:text;colo
 .vis-grid p{color:var(--muted)}
 @media (max-width:900px){.case-steps{grid-template-columns:1fr 1fr}.vis-grid{grid-template-columns:1fr;gap:26px}}
 @media (max-width:640px){.case-figs,.case-steps{grid-template-columns:1fr}.case-steps{gap:26px}.res-list li{grid-template-columns:1fr}.res-list .st{justify-self:start}}
+
+/* ---------- Project map ---------- */
+.hero{min-height:0;padding-bottom:70px}
+.pm-sec{padding-top:40px;scroll-margin-top:-24px}
+.pm-sec .sec-head{margin-bottom:26px}
+.pm-sec .stats{margin-top:70px}
+.pm{display:grid;grid-template-columns:1fr 330px;border:1px solid var(--card-b);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.pm-map{position:relative;height:630px;overflow:hidden;background:var(--pm-sea);--pm-hot:#fbbf24;--pm-sea:#0a0914;--pm-land:#1b1729;--pm-home:#2f2650;--pm-line:#0a0914}
+[data-theme="light"] .pm-map{--pm-hot:#d97706;--pm-sea:#dfe6f3;--pm-land:#f7f5fc;--pm-home:#d9cdf6;--pm-line:#c9c2dc}
+.pm-map svg{position:absolute;inset:0;width:100%;height:100%}
+.pm-map path,.pm-map line{vector-effect:non-scaling-stroke}
+.pm-land{fill:var(--pm-land);stroke:var(--pm-line);stroke-width:1}
+.pm-home{fill:var(--pm-home);stroke:var(--violet2);stroke-width:1}
+.pm-states{fill:none;stroke:var(--violet2);stroke-width:.7;opacity:0;transition:opacity .6s}
+.pm-map[data-view="de"] .pm-states{opacity:.4}
+.pm-area{opacity:0;transition:opacity .25s}
+.pm-area.on{opacity:1}
+.pm-area path{fill:rgba(251,191,36,.38);stroke:var(--pm-hot);stroke-width:1.6}
+.pm-area .pm-dots{fill:none;stroke-width:6;stroke-linecap:round}
+.pm-lines line{stroke:var(--violet2);stroke-width:1.2}
+.pm-mark{position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;background:#7c3aed;border:2px solid #7c3aed;color:#fff;font:700 11.5px/1 var(--f-mono);display:grid;place-items:center;box-shadow:0 0 0 1.5px var(--pm-sea);transition:background .2s,color .2s,border-color .2s,opacity .25s}
+.pm-mark::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.pm-mark.wide{background:var(--bg2);color:var(--text);border-color:var(--violet2)}
+.pm-map.lit .pm-mark{opacity:.35}
+.pm-map .pm-mark.on{opacity:1;background:var(--pm-hot);border-color:var(--pm-hot);color:#1a1206;z-index:2}
+.pm-mark.out{visibility:hidden}
+.pm-mark:focus-visible,.pm-list button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.pm-tip{position:absolute;z-index:3;max-width:270px;padding:10px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--card-b);box-shadow:0 12px 34px rgba(0,0,0,.35);pointer-events:none;font-size:.9rem;line-height:1.35}
+.pm-tip[hidden]{display:none}
+.pm-tip b{display:block}
+.pm-tip span{color:var(--muted);font-size:.82rem}
+.pm-list{list-style:none;margin:0;padding:8px;height:630px;overflow-y:auto;border-left:1px solid var(--card-b);display:flex;flex-direction:column;justify-content:space-between}
+.pm-list button{width:100%;display:grid;grid-template-columns:24px 1fr;column-gap:10px;align-items:center;text-align:left;padding:1px 8px;border-radius:9px;line-height:1.25}
+.pm-list button.on,.pm-list button:hover{background:rgba(139,92,246,.16)}
+.pm-list i{grid-row:span 2;width:22px;height:22px;border-radius:50%;background:#7c3aed;border:1.5px solid #7c3aed;color:#fff;font:700 10.5px/1 var(--f-mono);display:grid;place-items:center}
+.pm-list i.wide{background:none;color:var(--text);border-color:var(--violet2)}
+.pm-list i.none{background:none;color:var(--muted);border:1.5px dashed var(--dim)}
+.pm-list b{font-size:.84rem;font-weight:600;line-height:1.15}
+.pm-list span{font-size:.72rem;line-height:1.15;color:var(--muted)}
+.pm-note{margin-top:14px;color:var(--muted);font-size:.88rem}
+.pm-key{display:inline-flex;align-items:center;gap:7px;margin:0 14px 0 4px}
+.pm-key i{width:12px;height:12px;border-radius:50%;background:#7c3aed;border:2px solid #7c3aed}
+.pm-key.wide i{background:none;border-color:var(--violet2)}
+@media (max-width:900px){.pm{grid-template-columns:1fr}.pm-map{height:min(100vw,600px)}.pm-list{height:auto;border-left:0;border-top:1px solid var(--card-b);display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px}.pm-list button{padding:7px 8px}.pm-sec{padding-top:20px}}

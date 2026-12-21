@@ -73,7 +73,7 @@
       </div>
 
       <div class="cta-row reveal">
-        <a href="#projects" class="btn btn-amber" data-i18n="hero.cta1">Projekte ansehen</a>
+        <a href="#map" class="btn btn-amber" data-i18n="hero.cta1">Projekte auf der Karte</a>
         <a href="https://github.com/ayouboihi" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
         <div class="cv-pick">
           <button type="button" class="btn btn-ghost js-cv" aria-haspopup="menu" aria-expanded="false" aria-controls="cvMenu"><span data-i18n="hero.cv">Lebenslauf ansehen</span><svg class="cv-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -94,6 +94,28 @@
     </div>
   </div>
 
+</section>
+
+<!-- ============ PROJECT MAP ============ -->
+<section class="section pm-sec" id="map">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow mono reveal" data-i18n="map.eyebrow">Projektkarte</p>
+        <h2 class="h2 reveal" data-i18n="map.title">Wo meine Projekte liegen</h2>
+      </div>
+      <div class="filters reveal" id="pmViews">
+        <button type="button" class="filter on" data-view="all" data-i18n="map.all">Übersicht</button>
+        <button type="button" class="filter" data-view="de" data-i18n="f.de">Deutschland</button>
+        <button type="button" class="filter" data-view="ma" data-i18n="f.ma">Marokko</button>
+      </div>
+    </div>
+    <div class="pm reveal">
+      <div class="pm-map" id="pmMap"></div>
+      <ol class="pm-list" id="pmList"></ol>
+    </div>
+    <p class="pm-note" data-i18n-html="map.note"></p>
+  </div>
   <div class="wrap stats reveal">
     <div class="stat"><span class="num" data-count="14">0</span><b data-i18n="stat.1">Open-Source-Projekte</b><span data-i18n="stat.1d">Code, Methode und Ergebnisse auf GitHub</span></div>
     <div class="stat"><span class="num" data-count="78">0</span><b data-i18n="stat.2">deutsche Großstädte</b><span data-i18n="stat.2d">Hitzekarten mit 100 m Auflösung und Ausblick bis 2030</span></div>
@@ -260,6 +282,7 @@
   <div id="modalBody"></div>
 </dialog>
 
+<script src="assets/js/mapdata.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

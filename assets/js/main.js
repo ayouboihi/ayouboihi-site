@@ -12,7 +12,7 @@ const CONFIG = {
 /* ---------- Orbit gallery tiles (intro) ---------- */
 const TILES_UNUSED = [
   ["uhi-class", "Hitzeinsel · Mannheim"], ["crop", "Kulturarten · Bayern"], ["fire", "Waldbrandrisiko · Rif"],
-  ["ndvi-chg", "NDVI-Änderung · Bayern"], ["uhi-lst", "LST · Landsat 9"], ["crop-aug", "Sentinel-2 · Aug 2023"],
+  ["ndvi-chg", "NDVI-Änderung · Schweiz"], ["uhi-lst", "LST · Landsat 9"], ["crop-aug", "Sentinel-2 · Aug 2023"],
   ["fire-nbr", "NBR · Rif"], ["ndvi23", "NDVI 2023"], ["uhi-ndvi", "NDVI · Mannheim"],
   ["crop-apr", "Sentinel-2 · Apr 2023"], ["fire-ndwi", "NDWI · Rif"], ["crop-sep", "Sentinel-2 · Sep 2023"],
 ];
@@ -256,15 +256,15 @@ const PROJECTS = [
       note: "Note: the training risk classes are rule-based." },
   },
   {
-    id: "ndvi", tags: ["de"], img: "ndvi-change", year: "2025",
+    id: "ndvi", tags: [], img: "ndvi-change", year: "2025",
     repo: "https://github.com/ayouboihi/ndvi-change-detection",
     stack: ["Sentinel-2", "Change Detection", "GeoPandas"],
     kpi: [["0.394→0.415", "mittl. NDVI"], ["29.1 %", "verbessert"], ["22.5 %", "verschlechtert"]],
-    de: { place: "Bayern", title: "Vegetations-Änderung Bayern 2022→2023",
+    de: { place: "Schweiz", title: "Vegetations-Änderung in der Schweiz 2022→2023",
       short: "Vergleich der August-NDVI 2022 und 2023 nach dem Dürresommer 2022: Wo hat sich die Vegetation erholt, wo nicht?",
       body: ["Differenzbild und Klassifikation in verbessert / stabil / verschlechtert.",
              "29,1 % der Fläche verbessert, 22,5 % verschlechtert."] },
-    en: { place: "Bavaria", title: "Vegetation Change Bavaria 2022→2023",
+    en: { place: "Switzerland", title: "Vegetation Change in Switzerland 2022→2023",
       short: "August NDVI 2022 vs. 2023 after the 2022 drought summer: where did vegetation recover, and where not?",
       body: ["Difference image and classification into improved / stable / degraded.",
              "29.1 % of the area improved, 22.5 % degraded."] },
@@ -294,13 +294,13 @@ const PROJECTS = [
       body: ["Weighted criteria overlaid in ArcGIS into a suitability map."] },
   },
   {
-    id: "aviris", tags: ["ma"], img: "aviris", year: "2023",
+    id: "aviris", tags: [], img: "aviris", year: "2023",
     stack: ["ENVI", "Python", "Hyperspektral"],
     kpi: [["AVIRIS", "Sensor"], ["224", "Bänder"]],
-    de: { place: "Fallstudie", title: "Hyperspektrale Mineralkartierung (AVIRIS)",
+    de: { place: "Cuprite, Nevada (USA)", title: "Hyperspektrale Mineralkartierung (AVIRIS)",
       short: "Mineralkartierung aus AVIRIS-Hyperspektraldaten mit ENVI und Python (Spektralanalyse, Klassifikation).",
       body: ["Vorverarbeitung, Spektralbibliotheken und Klassifikation der Mineralien."] },
-    en: { place: "Case study", title: "Hyperspectral Mineral Mapping (AVIRIS)",
+    en: { place: "Cuprite, Nevada (USA)", title: "Hyperspectral Mineral Mapping (AVIRIS)",
       short: "Mineral mapping from AVIRIS hyperspectral data with ENVI and Python (spectral analysis, classification).",
       body: ["Pre-processing, spectral libraries and mineral classification."] },
   },
@@ -501,7 +501,9 @@ const I18N = {
     "hero.lead": "Ich mache aus Satellitendaten (Sentinel, Landsat, GRACE), GIS und Machine Learning konkrete Antworten: Wo sinkt das Grundwasser? Welche Stadtteile überhitzen? Wann trifft Dürre Wald und Ernte? Vom Rohdatensatz über das geprüfte Modell bis zur <b>interaktiven Karte</b>.",
     "hero.c1k": "ZAB-Anerkennung", "hero.c1v": "Master Umweltgeomatik — gleichwertig mit einem deutschen Master",
     "hero.c2k": "Ab sofort verfügbar", "hero.c2v": "Für Stellen in Fernerkundung, GIS und Geodaten — deutschlandweit oder remote",
-    "hero.cta1": "Projekte ansehen", "hero.cv": "Lebenslauf ansehen", "cv.pick": "Sprache wählen",
+    "map.eyebrow": "Projektkarte", "map.title": "Wo meine Projekte liegen", "map.all": "Übersicht", "map.out": "außerhalb der Karte",
+    "map.note": "Mit der Maus auf eine Nummer zeigen: Das untersuchte Gebiet leuchtet auf. Klicken öffnet das Projekt. <span class=\"pm-key\"><i></i>Ort oder kleines Gebiet</span><span class=\"pm-key wide\"><i></i>großes Gebiet</span> Grenzen: Natural Earth.",
+    "hero.cta1": "Projekte auf der Karte", "hero.cv": "Lebenslauf ansehen", "cv.pick": "Sprache wählen",
     "stat.1": "Open-Source-Projekte", "stat.2": "deutsche Großstädte",
     "stat.3": "Grundwasser\u00admessstellen", "stat.4": "Methanfahnen weltweit",
     "stat.1d": "Code, Methode und Ergebnisse auf GitHub", "stat.2d": "Hitzekarten mit 100 m Auflösung und Ausblick bis 2030", "stat.3d": "in ganz Deutschland auf Trends und Dürre ausgewertet", "stat.4d": "mit Sentinel-2 abgeglichen, um ein U-Net zu prüfen", "about.p3": "Heute lebe ich in Deutschland und übertrage diese Arbeitsweise auf hiesige Fragen: Waldsterben, sinkendes Grundwasser, Hitze in Städten, Flash Droughts auf Ackerland. Ich baue die ganze Kette selbst: Daten über APIs laden (Copernicus, DWD, ERA5), aufbereiten, modellieren, an unabhängigen Daten prüfen und als Karte veröffentlichen. Zu einem Ergebnis gehören für mich auch seine Grenzen.", "about.p4": "Ich suche eine Stelle in Fernerkundung, GIS oder Geodaten, in Forschung, Behörde oder Unternehmen. Mein Deutsch bringe ich gerade auf C1.", "path.1": "Master Umweltgeomatik", "path.1d": "Masterarbeit am CRSA, UM6P", "path.2": "Promotionsstudium", "path.2d": "Fernerkundung & hydrologische Modellierung", "path.3": "Projekte über Deutschland", "path.3d": "Wald, Wasser, Hitze, Landwirtschaft", "path.now": "Heute",
@@ -544,7 +546,9 @@ const I18N = {
     "hero.lead": "I turn satellite data (Sentinel, Landsat, GRACE), GIS and machine learning into concrete answers: Where is groundwater falling? Which districts overheat? When does drought hit forests and harvests? From raw data to a tested model to an <b>interactive map</b>.",
     "hero.c1k": "ZAB recognition", "hero.c1v": "Master in Environmental Geomatics — equivalent to a German master's",
     "hero.c2k": "Available now", "hero.c2v": "For roles in remote sensing, GIS and geodata — anywhere in Germany or remote",
-    "hero.cta1": "See projects", "hero.cv": "View CV", "cv.pick": "Choose a language",
+    "map.eyebrow": "Project map", "map.title": "Where my projects are", "map.all": "Overview", "map.out": "outside the map",
+    "map.note": "Point at a number and the study area lights up. Click to open the project. <span class=\"pm-key\"><i></i>place or small area</span><span class=\"pm-key wide\"><i></i>large area</span> Borders: Natural Earth.",
+    "hero.cta1": "Projects on the map", "hero.cv": "View CV", "cv.pick": "Choose a language",
     "stat.1": "open-source projects", "stat.2": "large German cities",
     "stat.3": "groundwater wells", "stat.4": "methane plumes worldwide",
     "stat.1d": "code, method and results on GitHub", "stat.2d": "heat maps at 100 m resolution with an outlook to 2030", "stat.3d": "across Germany, analysed for trends and drought", "stat.4d": "matched with Sentinel-2 to test a U-Net", "about.p3": "Today I live in Germany and apply the same approach to questions here: forest dieback, falling groundwater, urban heat, flash droughts on cropland. I build the whole chain myself: pull data via APIs (Copernicus, DWD, ERA5), clean it, model it, test it on independent data and publish it as a map. For me, a result also includes its limits.", "about.p4": "I'm looking for a role in remote sensing, GIS or geodata, in research, the public sector or industry. I'm currently taking my German to C1.", "path.1": "Master in Environmental Geomatics", "path.1d": "Thesis at CRSA, UM6P", "path.2": "PhD studies", "path.2d": "Remote sensing & hydrological modelling", "path.3": "Projects about Germany", "path.3d": "Forests, water, heat, agriculture", "path.now": "Today",
@@ -678,7 +682,7 @@ function startTyping() {
 })();
 
 /* ---- nav: active section ---- */
-const secs = ["home", "about", "skills", "projects", "case", "research", "experience", "credentials", "contact"].map(id => document.getElementById(id));
+const secs = ["home", "map", "about", "skills", "projects", "case", "research", "experience", "credentials", "contact"].map(id => document.getElementById(id));
 const navIO = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) $$(".nav-links a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
 }), { rootMargin: "-45% 0px -50% 0px" });
@@ -717,10 +721,10 @@ function renderProjects() {
 let currentFilter = "all";
 function applyFilter(f) {
   currentFilter = f;
-  $$(".filter").forEach(b => b.classList.toggle("on", b.dataset.filter === f));
+  $$("[data-filter]").forEach(b => b.classList.toggle("on", b.dataset.filter === f));
   $$(".proj").forEach(c => c.classList.toggle("hide", f !== "all" && !c.dataset.tags.split(" ").includes(f)));
 }
-$$(".filter").forEach(b => b.onclick = () => applyFilter(b.dataset.filter));
+$$("[data-filter]").forEach(b => b.onclick = () => applyFilter(b.dataset.filter));
 
 function renderCase() {
   const L = CASE[lang];
@@ -765,6 +769,72 @@ function openModal(id) {
 $("#modalClose").onclick = () => modal.close();
 modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
 
+/* ---- project map: own SVG, no external tiles ---- */
+const PM_NAMES = {
+  solarroofs: ["Solardächer", "Solar roofs"], groundmotion: ["Bodensenkung", "Sinking ground"], methane: ["Methan-Quellen", "Methane sources"], flashdrought: ["Flash Droughts", "Flash droughts"],
+  urbanheat: ["Hitze in Großstädten", "Heat in large cities"], forestrisk: ["Waldrisiko 2026", "Forest risk 2026"], forest: ["Waldverlust", "Forest loss"], gwdrought: ["Grundwasser-Dürre", "Groundwater drought"],
+  gw: ["Grundwasser-Vorhersage", "Groundwater prediction"], uhi: ["Hitzeinseln", "Heat islands"], flood: ["Hochwasserrisiko", "Flood risk"], crop: ["Kulturarten", "Crop types"], fire: ["Waldbrandrisiko", "Wildfire risk"],
+  ndvi: ["Vegetation", "Vegetation"], grace: ["Grundwasserspeicher", "Groundwater storage"], landfill: ["Deponie-Standort", "Landfill site"], aviris: ["Mineralien", "Minerals"], watershed: ["Einzugsgebiet", "Watershed"], modis: ["MODIS-Vegetation", "MODIS vegetation"] };
+let renderMapList = () => {};
+(function projectMap() {
+  const box = $("#pmMap"), list = $("#pmList"), NS = "http://www.w3.org/2000/svg";
+  const VIEWS = { all: [-60, 90, 2960, 2790], de: [1640, 170, 860, 960], ma: [10, 2170, 1090, 660] };   // x, y, w, h in km that must stay visible
+  const area = a => ({ DE: MAP.de }[a] || MAP.areas[a] || a);
+  const ids = PROJECTS.map(p => p.id).filter(id => MAP.at[id]);
+  box.innerHTML = `<svg aria-hidden="true"><path class="pm-land" d="${MAP.land}"/><path class="pm-home" d="${MAP.de}"/><path class="pm-home" d="${MAP.ma}"/><path class="pm-states" d="${MAP.states}"/>
+    <g>${ids.map(id => { const m = MAP.at[id]; return `<g class="pm-area" data-a="${id}">${m.a ? `<path d="${area(m.a)}"/>` : ""}${m.d ? `<path class="pm-dots" d="${m.d.map(([x, y]) => `M${x} ${y}h0`).join("")}"/>` : ""}</g>`; }).join("")}</g><g class="pm-lines"></g></svg><div class="pm-tip" hidden></div>`;
+  const svg = $("svg", box), lines = $(".pm-lines", box), tip = $(".pm-tip", box);
+  const marks = ids.map(id => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "pm-mark" + (MAP.at[id].ring ? " wide" : ""); b.textContent = PROJECTS.findIndex(p => p.id === id) + 1; b.dataset.id = id;
+    const l = document.createElementNS(NS, "line"); lines.append(l); box.append(b); return { id, b, l, p: MAP.at[id].p, dx: 0, dy: 0 };
+  });
+  let view = "all", cur, raf;
+  const fit = v => { const [x, y, w, h] = VIEWS[v], W = box.clientWidth, H = box.clientHeight, s = Math.min(W / w, H / h); return { x: x + w / 2 - W / s / 2, y: y + h / 2 - H / s / 2, s }; };
+  function spread(c) {                                       // push numbers apart so that none covers another
+    const D = box.clientWidth < 520 ? 24 : 27, q = marks.map((m, i) => ({ x: (m.p[0] - c.x) * c.s + i * .01, y: (m.p[1] - c.y) * c.s }));
+    for (let n = 0; n < 300; n++) { let hit = false;
+      for (let i = 0; i < q.length; i++) for (let j = 0; j < i; j++) {
+        const dx = q[i].x - q[j].x, dy = q[i].y - q[j].y, r = Math.hypot(dx, dy) || .01; if (r >= D) continue;
+        const k = (D - r) / 2 + .1; hit = true; q[i].x += dx / r * k; q[i].y += dy / r * k; q[j].x -= dx / r * k; q[j].y -= dy / r * k; }
+      if (!hit) break; }
+    return marks.map((m, i) => [q[i].x - (m.p[0] - c.x) * c.s, q[i].y - (m.p[1] - c.y) * c.s]);
+  }
+  function draw(c) {
+    cur = c; const W = box.clientWidth, H = box.clientHeight; svg.setAttribute("viewBox", `${c.x} ${c.y} ${W / c.s} ${H / c.s}`);
+    for (const m of marks) {
+      const x = (m.p[0] - c.x) * c.s, y = (m.p[1] - c.y) * c.s, X = x + m.dx, Y = y + m.dy, out = X < 8 || Y < 8 || X > W - 8 || Y > H - 8;
+      m.b.style.transform = `translate(${X}px,${Y}px) translate(-50%,-50%)`; m.b.classList.toggle("out", out);
+      const far = !MAP.at[m.id].ring && Math.hypot(m.dx, m.dy) > 12 && !out; m.l.style.display = far ? "" : "none";
+      if (far) { m.l.setAttribute("x1", m.p[0]); m.l.setAttribute("y1", m.p[1]); m.l.setAttribute("x2", m.p[0] + m.dx / c.s); m.l.setAttribute("y2", m.p[1] + m.dy / c.s); }
+    }
+  }
+  function go(v, still) {
+    view = v; cancelAnimationFrame(raf); box.dataset.view = v; $$("#pmViews .filter").forEach(b => { b.classList.toggle("on", b.dataset.view === v); b.setAttribute("aria-pressed", b.dataset.view === v); });
+    const a = cur, b = fit(v), o = marks.map(m => [m.dx, m.dy]), n = spread(b), t0 = performance.now();
+    const set = k => marks.forEach((m, i) => { m.dx = o[i][0] + (n[i][0] - o[i][0]) * k; m.dy = o[i][1] + (n[i][1] - o[i][1]) * k; });
+    if (still || reduce || !a) { set(1); return draw(b); }
+    const W = box.clientWidth, H = box.clientHeight, ax = a.x + W / a.s / 2, ay = a.y + H / a.s / 2, bx = b.x + W / b.s / 2, by = b.y + H / b.s / 2;
+    (function step(now) {
+      const t = Math.min(1, Math.max(0, now - t0) / 900), k = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2, s = a.s * (b.s / a.s) ** k, f = Math.abs(b.s - a.s) < 1e-6 ? k : (1 / a.s - 1 / s) / (1 / a.s - 1 / b.s);
+      set(k); draw({ s, x: ax + (bx - ax) * f - W / s / 2, y: ay + (by - ay) * f - H / s / 2 }); if (t < 1) raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  function light(id) {
+    box.classList.toggle("lit", !!id); $$(".pm-area", box).forEach(e => e.classList.toggle("on", e.dataset.a === id)); marks.forEach(m => m.b.classList.toggle("on", m.id === id)); $$("button", list).forEach(b => b.classList.toggle("on", b.dataset.id === id));
+    const m = marks.find(q => q.id === id); if (!m || m.b.classList.contains("out")) { tip.hidden = true; return; }
+    const p = PROJECTS.find(q => q.id === id), L = p[lang]; tip.innerHTML = `<b>${L.title}</b><span>${L.place} · ${p.year}</span>`; tip.hidden = false;
+    const x = (m.p[0] - cur.x) * cur.s + m.dx, y = (m.p[1] - cur.y) * cur.s + m.dy, w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(box.clientWidth - w - 8, x - w / 2)) + "px"; tip.style.top = (y - h - 22 > 8 ? y - h - 22 : y + 22) + "px";
+  }
+  const wire = b => { b.onclick = () => openModal(b.dataset.id); b.onpointerenter = b.onfocus = () => light(b.dataset.id); b.onpointerleave = b.onblur = () => light(); };
+  marks.forEach(m => wire(m.b)); $$("#pmViews .filter").forEach(b => b.onclick = () => go(b.dataset.view));
+  renderMapList = () => {
+    list.innerHTML = PROJECTS.map((p, i) => `<li><button type="button" data-id="${p.id}"><i class="${MAP.at[p.id] ? (MAP.at[p.id].ring ? "wide" : "") : "none"}">${i + 1}</i><b>${PM_NAMES[p.id][lang === "de" ? 0 : 1]}</b><span>${p[lang].place}${MAP.at[p.id] ? "" : " · " + t("map.out")}</span></button></li>`).join("");
+    $$("button", list).forEach(wire); marks.forEach(m => m.b.setAttribute("aria-label", PROJECTS.find(p => p.id === m.id)[lang].title));
+  };
+  new ResizeObserver(() => { if (box.clientWidth) go(view, true); }).observe(box);
+})();
+
 /* ---- reveal + counters + bars ---- */
 const revIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
@@ -793,7 +863,7 @@ function applyLang() {
   $$("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
   $$(".stats.in [data-count]").forEach(countUp);   // redo numbers in the new language's format
   startTyping();
-  renderSkills(); renderProjects(); renderCase(); renderResearch(); renderTimeline("#expList", EXPERIENCE); renderTimeline("#eduList", EDUCATION); renderLangs(); renderCerts();
+  renderMapList(); renderSkills(); renderProjects(); renderCase(); renderResearch(); renderTimeline("#expList", EXPERIENCE); renderTimeline("#eduList", EDUCATION); renderLangs(); renderCerts();
   wireLinks(); observeReveals();
   // re-fill bars for panels already visible
   $$(".panel.in .bar i").forEach(i => i.style.width = i.dataset.v + "%");
