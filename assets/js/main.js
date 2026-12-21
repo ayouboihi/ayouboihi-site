@@ -20,6 +20,25 @@ const TILES_UNUSED = [
 /* ---------- Projects ---------- */
 const PROJECTS = [
   {
+    id: "groundmotion", tags: ["de", "dl"], featured: true, img: "groundmotion", year: "2026",
+    repo: "https://github.com/ayouboihi/ground-motion-rhineland",
+    demo: "https://ayouboihi.github.io/ground-motion-rhineland/",
+    stack: ["Sentinel-1 InSAR", "SBAS", "LiCSAR", "Bodenbewegungskataster NRW", "XGBoost", "PyTorch LSTM", "Leaflet"],
+    kpi: [["80 %", "höchstens 2 mm/Jahr Abweichung"], ["32 mm", "stärkste Senkung pro Jahr (amtlich)"], ["1135", "Grundwassermessstellen"]],
+    de: { place: "Rheinisches Revier", title: "Bodensenkung an den Tagebauen im Rheinland",
+      short: "Wie schnell sinkt der Boden rund um Hambach, Garzweiler und Inden? Eigene InSAR-Auswertung mit Sentinel-1, geprüft an amtlichen Daten und verglichen mit dem Grundwasser.",
+      body: ["Aus 1.381 Sentinel-1-Interferogrammen (2019–2024) wurde die Bodenbewegung mit einer eigenen SBAS-Auswertung berechnet, inklusive Prüfung auf Phasenfehler und Ausschluss von Ackerflächen, die eine falsche Senkung vortäuschen.",
+             "Prüfung am amtlichen Bodenbewegungskataster NRW: Nach dem Ausgleich einer großräumigen Neigung weichen 80 % der Pixel in nicht verwendeten Testgebieten höchstens 2 mm/Jahr ab (r = 0,89). Beide nutzen dieselben Satellitenbahnen; geprüft wird also die Berechnung.",
+             "Wo das Grundwasser fällt, sinkt der Boden stärker. Die stärksten Senkungen erklären die öffentlichen Messstellen aber nicht, und eine klare Verzögerung zwischen Wasser und Boden ist nicht erkennbar.",
+             "Prognose über 12 Monate: Eine einfache Trendlinie mit Jahresgang ist praktisch so gut wie XGBoost und LSTM. Die interaktive Karte zeigt für jede Fläche den Verlauf und einen Ausblick bis Dezember 2026."] },
+    en: { place: "Rhineland, Germany", title: "Sinking Ground around the Rhineland Lignite Mines",
+      short: "How fast does the ground sink around Hambach, Garzweiler and Inden? Own InSAR processing of Sentinel-1 data, checked against official data and compared with groundwater.",
+      body: ["Ground motion was computed from 1,381 Sentinel-1 interferograms (2019–2024) with an own small-baseline (SBAS) inversion, including a test for phase errors and the removal of farmland, which gives false sinking.",
+             "Check against the official ground-motion register of North Rhine-Westphalia: after removing a large-scale tilt, 80 % of pixels in unused test areas differ by at most 2 mm per year (r = 0.89). Both use the same satellite tracks, so this checks the calculation.",
+             "The ground sinks faster where groundwater falls. The open wells do not explain the fastest sinking, however, and no clear delay between water and ground was found.",
+             "Forecast over 12 months: a simple trend line with a yearly cycle is practically as good as XGBoost and an LSTM. The interactive map shows the history of every square and an outlook to December 2026."] },
+  },
+  {
     id: "methane", tags: ["dl"], featured: true, img: "methane", year: "2026",
     repo: "https://github.com/ayouboihi/methane-super-emitters",
     demo: "https://ayouboihi.github.io/methane-super-emitters/",
@@ -299,11 +318,11 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", crop: "tiles/crop", fire: "tiles/fire", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
-  { ico: "🛰️", de: "Fernerkundung", en: "Remote Sensing", items: ["Satellite Image Processing", "Image Classification", "Change Detection", "Hyperspectral Analysis", "Multispectral Processing", "Time-Series Analysis", "Spectral Indices (NDVI, NBR, NDWI)", "Land Surface Temperature", "SAR (Sentinel-1)", "Cloud Masking", "Automated Data Download"] },
+  { ico: "🛰️", de: "Fernerkundung", en: "Remote Sensing", items: ["Satellite Image Processing", "Image Classification", "Change Detection", "Hyperspectral Analysis", "Multispectral Processing", "Time-Series Analysis", "Spectral Indices (NDVI, NBR, NDWI)", "Land Surface Temperature", "SAR (Sentinel-1)", "InSAR Time Series (SBAS)", "Cloud Masking", "Automated Data Download"] },
   { ico: "🧠", de: "Data Science & Machine Learning", en: "Data Science & Machine Learning", items: ["Statistics & Mathematics", "Machine Learning", "Deep Learning", "LSTM / GRU", "U-Net (CNN)", "Random Forest", "XGBoost", "SVR", "Feature Engineering", "Exploratory Data Analysis", "Data Cleaning", "Model Evaluation & Validation", "Data Visualization"] },
   { ico: "🗺️", de: "GIS-Software & Tools", en: "GIS Software & Tools", items: ["ArcGIS Pro", "QGIS", "ENVI", "Agisoft Metashape", "Leica Geosystems", "Jupyter", "VS Code", "Google Colab", "Geospatial APIs", "Git & GitHub", "GitHub Actions"] },
   { ico: "🐍", de: "Programmierung & Bibliotheken", en: "Programming & Libraries", items: ["Python", "R", "MATLAB", "JavaScript", "SQL / PostgreSQL", "NumPy", "Pandas", "GeoPandas", "Rasterio", "GDAL", "xarray", "Scikit-learn", "TensorFlow / Keras", "Matplotlib", "Seaborn"] },
@@ -461,7 +480,7 @@ const I18N = {
     "cv.subject": "CV request — Ayoub Oihi",
   },
 };
-const KPI_EN = { "Großstädte à 100 m": "large cities at 100 m", "Test an neuen Städten": "test on unseen cities", "Menschen > 5 K": "people > 5 K", "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
+const KPI_EN = { "höchstens 2 mm/Jahr Abweichung": "within 2 mm per year", "stärkste Senkung pro Jahr (amtlich)": "fastest sinking per year (official)", "Grundwassermessstellen": "groundwater wells", "Großstädte à 100 m": "large cities at 100 m", "Test an neuen Städten": "test on unseen cities", "Menschen > 5 K": "people > 5 K", "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
   "SAR-Segmentierung": "SAR segmentation", "täglich": "daily", "Monitoring": "monitoring", "Aufnahmen 2023": "scenes 2023",
   "Klassen": "classes", "2 Schichten": "2 layers", "Fläche": "area", "extremes Risiko": "extreme risk", "Indizes": "indices",
   "mittl. NDVI": "mean NDVI", "verbessert": "improved", "verschlechtert": "degraded", "Satellit": "satellite",
