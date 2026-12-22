@@ -16,7 +16,7 @@ const PROJECTS = [
     repo: "https://github.com/ayouboihi/crop-types-germany",
     demo: "https://ayouboihi.github.io/crop-types-germany/",
     stack: ["Sentinel-2 L2A", "Planetary Computer", "InVeKoS NRW & Brandenburg", "XGBoost", "PyTorch Transformer", "Leaflet"],
-    kpi: [["96 %", "Felder richtig im neuen Jahr (Ende Juli)"], ["85 %", "schon Ende Mai"], ["178.000", "Feldjahre"]],
+    kpi: [["96 %", "Felder richtig im neuen Jahr (Ende Juli)"], ["85 %", "schon Ende Mai"], ["178,000", "Feldjahre"]],
     de: { place: "NRW und Brandenburg", title: "Welche Kultur wächst hier? Früherkennung mit Sentinel-2",
       short: "Ab welchem Monat erkennt Sentinel-2 die Kultur eines Feldes, wie sicher, und gilt das auch in einem neuen Jahr und einem anderen Bundesland?",
       body: ["Für 178.000 Feldjahre in NRW (2023–2026) und Brandenburg (2026) wurde aus allen Sentinel-2-Aufnahmen von Oktober bis September der Median je Feld berechnet, mit Wolken- und Schattenmaske. Die Kultur stammt aus den Antragsdaten der Landwirte.",
@@ -54,7 +54,7 @@ const PROJECTS = [
     repo: "https://github.com/ayouboihi/ground-motion-rhineland",
     demo: "https://ayouboihi.github.io/ground-motion-rhineland/",
     stack: ["Sentinel-1 InSAR", "SBAS", "LiCSAR", "Bodenbewegungskataster NRW", "XGBoost", "PyTorch LSTM", "Leaflet"],
-    kpi: [["80 %", "höchstens 2 mm/Jahr Abweichung"], ["32 mm", "stärkste Senkung pro Jahr (amtlich)"], ["1135", "Grundwassermessstellen"]],
+    kpi: [["80 %", "höchstens 2 mm/Jahr Abweichung"], ["32 mm", "stärkste Senkung pro Jahr (amtlich)"], ["1,135", "Grundwassermessstellen"]],
     de: { place: "Rheinisches Revier", title: "Bodensenkung an den Tagebauen im Rheinland",
       short: "Wie schnell sinkt der Boden rund um Hambach, Garzweiler und Inden? Eigene InSAR-Auswertung mit Sentinel-1, geprüft an amtlichen Daten und verglichen mit dem Grundwasser.",
       body: ["Aus 1.381 Sentinel-1-Interferogrammen (2019–2024) wurde die Bodenbewegung mit einer eigenen SBAS-Auswertung berechnet, inklusive Prüfung auf Phasenfehler und Ausschluss von Ackerflächen, die eine falsche Senkung vortäuschen.",
@@ -73,7 +73,7 @@ const PROJECTS = [
     repo: "https://github.com/ayouboihi/methane-super-emitters",
     demo: "https://ayouboihi.github.io/methane-super-emitters/",
     stack: ["Sentinel-2", "Carbon Mapper", "HITRAN", "PyTorch U-Net", "STAC", "Leaflet"],
-    kpi: [["4.743", "Plumes mit Sentinel-2-Szene ≤ 3 h"], ["5 t/h", "Grenze, ruhige Szenen (synthetisch)"], ["1 / 236", "Quellen über der Grenze"]],
+    kpi: [["4,743", "Plumes mit Sentinel-2-Szene ≤ 3 h"], ["5 t/h", "Grenze, ruhige Szenen (synthetisch)"], ["1 / 236", "Quellen über der Grenze"]],
     de: { place: "Europa und Mittelmeerraum", title: "Methan-Super-Emitter mit Sentinel-2",
       short: "Wie groß muss eine Methanfahne sein, damit Sentinel-2 sie erkennt? Ein U-Net, geprüft an Carbon-Mapper-Fahnen und angewendet auf 236 Quellen in Europa und im Mittelmeerraum.",
       body: ["4.743 Methanfahnen von Carbon Mapper wurden mit Sentinel-2-Szenen innerhalb von 3 Stunden verknüpft. Training, Validierung und Test sind räumlich getrennt; Europa und der Mittelmeerraum blieben vollständig außerhalb des Trainings.",
@@ -116,13 +116,13 @@ const PROJECTS = [
       short: "Sommerliche Oberflächen-Hitzeinsel und Hitzerisiko auf einem 100-m-Raster für alle 78 Städte über 100.000 Einwohner (26 Mio. Menschen), mit Szenario 2030 aus zehn CMIP6-Modellen.",
       body: ["Hitzeinsel aus 3.813 Landsat-8/9-Szenen (Juni–August 2013–2025), gemessen gegen grünes Ackerland und Grünland im Umland und pro Szene höhenkorrigiert; bevölkerungsgewichtet mit dem Zensus 2022.",
              "XGBoost und U-Net (PyTorch) mit 29 Merkmalen (Landbedeckung, Bebauung, Gelände, Stadtklima), getestet an Städten, die das Modell nie gesehen hat: R² 0,90 für das Ensemble. Abgeglichen mit der DWD-UHI-Karte (Spearman 0,64).",
-             "2030: Zehn CMIP6-Modelle (SSP2-4.5 und SSP5-8.5) bringen mehr Hitzetage, die Landbedeckung ändert die Hitzeinsel dagegen kaum (+0,015 K). 10 % mehr Baumkronen im heißesten Fünftel jeder Stadt senken die Zahl der Menschen über 5 K von 10,2 auf 9,1 Mio.",
+             "2030: Zehn CMIP6-Modelle (SSP2-4.5 und SSP5-8.5) bringen mehr Hitzetage, die Landbedeckung ändert die Hitzeinsel dagegen kaum (+0,015 K). 10 % mehr Baumkronen im heißesten Fünftel jeder Stadt senken im Szenario 2030 die Zahl der Menschen über 5 K von 10,2 auf 9,1 Mio.",
              "Unsicherheit der Klimamodelle und Sensitivität des Risikoindex offen ausgewiesen; die Städte mit dem höchsten Risiko (Mannheim, Ludwigshafen, Karlsruhe) sind in allen Modellen dieselben. Interaktive Karte aller 78 Städte; Artikel in Vorbereitung."] },
     en: { place: "78 German cities", title: "Urban Heat 2030: Heat Islands and Heat Risk in All Large German Cities",
       short: "Summer surface urban heat island and heat risk on a 100 m grid for all 78 cities above 100,000 inhabitants (26 M people), with a 2030 scenario from ten CMIP6 models.",
       body: ["Heat island from 3,813 Landsat 8/9 scenes (June–August 2013–2025), measured against green cropland and grassland around each city and corrected for elevation scene by scene; population-weighted with the 2022 census.",
              "XGBoost and a U-Net (PyTorch) on 29 features (land cover, built form, terrain, city climate), tested on cities the model never saw: R² 0.90 for the ensemble. Checked against the DWD heat-island map (Spearman 0.64).",
-             "2030: ten CMIP6 models (SSP2-4.5 and SSP5-8.5) add hot days, while land-cover change barely moves the heat island (+0.015 K). 10 % more tree canopy in the hottest fifth of each city cuts the residents above 5 K from 10.2 to 9.1 million.",
+             "2030: ten CMIP6 models (SSP2-4.5 and SSP5-8.5) add hot days, while land-cover change barely moves the heat island (+0.015 K). 10 % more tree canopy in the hottest fifth of each city cuts the residents above 5 K in the 2030 scenario from 10.2 to 9.1 million.",
              "Climate-model uncertainty and index sensitivity reported openly; the highest-risk cities (Mannheim, Ludwigshafen, Karlsruhe) are the same under every model. Interactive map of all 78 cities; paper in preparation."] },
   },
   {
@@ -130,7 +130,7 @@ const PROJECTS = [
     repo: "https://github.com/ayouboihi/forest-risk-germany",
     demo: "https://ayouboihi.github.io/forest-risk-germany/",
     stack: ["Hansen GFC", "MODIS", "GRACE", "DWD", "XGBoost + SHAP", "PyTorch ConvLSTM", "Leaflet"],
-    kpi: [["700k", "Waldzellen à 500 m"], ["55 %", "Verlust in Top-10 %"], ["r 0.90", "EFDA-Validierung"]],
+    kpi: [["700,000", "Waldzellen à 500 m"], ["55 %", "Verlust in Top-10 %"], ["r 0.90", "EFDA-Validierung"]],
     de: { place: "ganz Deutschland", title: "Wo stirbt der Wald nächstes Jahr? Prognose 2026",
       short: "Bundesweite Ein-Jahres-Prognose des Waldverlusts auf einem 500-m-Raster: Ensemble aus XGBoost und ConvLSTM mit Satelliten-, Klima- und Schwerefelddaten.",
       body: ["Zielgröße: Anteil des stehenden Waldes, der im Folgejahr verloren geht (Hansen GFC 2001–2025), für ≈ 700.000 Waldzellen à 500 m in ganz Deutschland.",
@@ -149,7 +149,7 @@ const PROJECTS = [
     repo: "https://github.com/ayouboihi/forest-dieback-germany",
     demo: "https://ayouboihi.github.io/forest-dieback-germany/",
     stack: ["Sentinel-2", "PyTorch LSTM", "Random Forest", "XGBoost + SHAP", "DWD", "Leaflet"],
-    kpi: [["1411 km²", "Wald analysiert"], ["0.73", "F1 (LSTM)"], ["60 %", "Verlust Harz"]],
+    kpi: [["1,411 km²", "Wald analysiert"], ["0.73", "F1 (LSTM)"], ["60 %", "Verlust Harz"]],
     de: { place: "6 Mittelgebirge", title: "Waldsterben 2.0: Waldverlust 2018–2025",
       short: "Jahr des Waldverlusts in 20 m Auflösung aus Sentinel-2-Zeitreihen für sechs Mittelgebirge, mit Deep Learning kartiert und mit SHAP erklärt.",
       body: ["Sommerkomposite aus Sentinel-2 (10 Bänder, 2017–2025) für 1.411 km² Wald; Wolkenmaskierung und Korrektur des Baseline-04.00-Offsets.",
@@ -168,7 +168,7 @@ const PROJECTS = [
     repo: "https://github.com/ayouboihi/groundwater-drought-germany",
     demo: "https://ayouboihi.github.io/groundwater-drought-germany/",
     stack: ["GRACE / GRACE-FO", "PyTorch LSTM", "XGBoost", "Ridge", "Mann-Kendall + FDR", "Leaflet"],
-    kpi: [["3207", "Messstellen"], ["31 %", "signifikant fallend"], ["r 0.85", "Nowcast-Validierung"]],
+    kpi: [["3,207", "Messstellen"], ["31 %", "signifikant fallend"], ["r 0.85", "Nowcast-Validierung"]],
     de: { place: "ganz Deutschland", title: "Grundwasser-Dürre in Deutschland 1991–2026",
       short: "3.207 Grundwassermessstellen und GRACE-Satellitengravimetrie: Trends, Dürrejahre, Deep Learning und ein Nowcast über das Ende der Messreihen hinaus.",
       body: ["Standardisierter Grundwasserindex (SGI) für 3.207 Messstellen aus allen Bundesländern (GEMS-GER, 1991–2022) und GRACE-Wasserspeicher (GFZ COST-G, 2002–2026).",
@@ -181,24 +181,6 @@ const PROJECTS = [
              "Theil-Sen and Mann-Kendall trends with FDR correction: 31 % of wells fall significantly since 2002, only 2 % rise; 2019, 2020 and 2022 are the driest years since 1991.",
              "Global LSTM with and without GRACE: where the satellites measured, GRACE improves the prediction (2019–2022 drought: NSE 0.48 → 0.51); the 2017/18 mission gap is handled explicitly.",
              "Nowcast 2023–2026 from GRACE, validated on the unseen drought years (r = 0.85): recovery in 2024, then 52 % of wells in drought again in 2026. Lesson: tree models do not extrapolate."] },
-  },
-  {
-    id: "gw", tags: ["de", "dl"], img: "gw-compare", year: "2025",
-    repo: "https://github.com/ayouboihi/groundwater_prediction",
-    stack: ["Python", "TensorFlow", "XGBoost", "DWD", "ERA5"],
-    kpi: [["0.90", "R² (GRU)"], ["6", "Modelle"], ["0.52 m", "RMSE"]],
-    de: { place: "Bayern", title: "Grundwasser-Vorhersage Bayern",
-      short: "Sechs Modelle (RF, XGBoost, SVR, Gradient Boosting, LSTM, GRU) sagen Grundwasserstände aus Klimadaten voraus. Das GRU-Netz gewinnt deutlich.",
-      body: ["Klimavariablen vom Deutschen Wetterdienst (DWD) und ERA5 als Eingaben, mit Lag-Features und gleitenden Mitteln.",
-             "Vergleich von klassischem ML und Deep Learning mit R², RMSE und MAE.",
-             "Feature Importance: Verdunstung dominiert, Niederschlag wirkt mit ca. 2 Monaten Verzögerung."],
-      note: "Ehrlicher Hinweis: Die Grundwasser-Zielreihe ist synthetisch erzeugt (Methodik-Demo). Der nächste Schritt ist der Einsatz echter Pegeldaten des Gewässerkundlichen Dienstes Bayern." },
-    en: { place: "Bavaria", title: "Groundwater Prediction Bavaria",
-      short: "Six models (RF, XGBoost, SVR, Gradient Boosting, LSTM, GRU) predict groundwater levels from climate data. The GRU clearly wins.",
-      body: ["Climate variables from the German Weather Service (DWD) and ERA5 as inputs, with lag features and rolling means.",
-             "Classic ML vs. deep learning, compared on R², RMSE and MAE.",
-             "Feature importance: evaporation dominates; precipitation acts with a ~2-month lag."],
-      note: "Honest note: the groundwater target series is synthetic (method demo). Next step: real well data from the Bavarian hydrological service." },
   },
   {
     id: "uhi", tags: ["de"], img: "uhi-map", year: "2025",
@@ -217,24 +199,6 @@ const PROJECTS = [
              "15.6 % of the area classified as heat island — a basis for greening plans."] },
   },
   {
-    id: "flood", tags: ["de", "dl"], img: "flood-risk", year: "2025",
-    repo: "https://github.com/ayouboihi/Flood_Risk_Assessment",
-    stack: ["Sentinel-1 SAR", "U-Net", "XGBoost", "GitHub Actions"],
-    kpi: [["4", "Datenquellen"], ["U-Net", "SAR-Segmentierung"], ["täglich", "Monitoring"]],
-    de: { place: "Rheintal", title: "Hochwasserrisiko Deutschland",
-      short: "Sentinel-1-Radar, Copernicus-DEM, DWD-Niederschlag und Pegelonline in einer Pipeline — mit täglichem automatischem Monitoring.",
-      body: ["Random Forest, XGBoost, LSTM und ein U-Net für die Wasserflächen-Segmentierung in SAR-Bildern.",
-             "Risikokarten in 5 Klassen, Projektion EPSG:25832.",
-             "GitHub Actions aktualisiert die Pegel-Daten jeden Tag automatisch."],
-      note: "Hinweis: Die U-Net-Ergebnisse stammen aus einem Test mit simulierten SAR-Patches; das Training auf echten Sentinel-1-Szenen ist der nächste Schritt." },
-    en: { place: "Rhine Valley", title: "Flood Risk Germany",
-      short: "Sentinel-1 radar, Copernicus DEM, DWD rainfall and Pegelonline in one pipeline — with daily automated monitoring.",
-      body: ["Random Forest, XGBoost, LSTM and a U-Net for water segmentation in SAR images.",
-             "5-class risk maps, projection EPSG:25832.",
-             "GitHub Actions refreshes the gauge data automatically every day."],
-      note: "Note: the U-Net results come from a test on simulated SAR patches; training on real Sentinel-1 scenes is the next step." },
-  },
-  {
     id: "ndvi", tags: [], img: "ndvi-change", year: "2025",
     repo: "https://github.com/ayouboihi/ndvi-change-detection",
     stack: ["Sentinel-2", "Change Detection", "GeoPandas"],
@@ -250,15 +214,15 @@ const PROJECTS = [
   },
   {
     id: "grace", tags: ["ma", "dl"], img: "grace", year: "2023",
-    stack: ["GRACE", "GEE", "LSTM/GRU", "SVM"],
-    kpi: [["GRACE", "Satellit"], ["4", "Modelltypen"], ["CRSA", "UM6P"]],
+    stack: ["GRACE", "Google Earth Engine", "Machine Learning", "LSTM / MLP"],
+    kpi: [["8", "Modelle"], ["R² 0.71", "MLP, Test 2013–2021"], ["CRSA", "UM6P"]],
     de: { place: "Oum Er-Rbia, Marokko", title: "Grundwasserspeicher Oum Er-Rbia (Masterarbeit)",
-      short: "Vorhersage der Grundwasserspeicher-Änderung aus GRACE, TRMM, MODIS und ERA5 mit LSTM, GRU, SVM und MLP — am CRSA der UM6P.",
-      body: ["Daten aus Google Earth Engine, Zeitreihen-Aufbereitung und Modellvergleich.",
+      short: "Vorhersage des Grundwasserspeichers aus GRACE-, Niederschlags-, Schnee- und Klimadaten (2002–2021): acht Modelle von linearer Regression bis LSTM, am CRSA der UM6P.",
+      body: ["Daten aus Google Earth Engine, Zeitreihen-Aufbereitung und Vergleich von acht Modellen. Bestes Ergebnis: ein MLP mit R² = 0,71 im Testzeitraum 2013–2021; eine einfache lineare Regression erreicht 0,70.",
              "Grundlage für das Wassermanagement in einem der wichtigsten Einzugsgebiete Marokkos."] },
     en: { place: "Oum Er-Rbia, Morocco", title: "Groundwater Storage Oum Er-Rbia (Master thesis)",
-      short: "Prediction of groundwater storage change from GRACE, TRMM, MODIS and ERA5 using LSTM, GRU, SVM and MLP — at CRSA, UM6P.",
-      body: ["Data from Google Earth Engine, time-series preparation and model comparison.",
+      short: "Predicting groundwater storage from GRACE, rainfall, snow and climate data (2002–2021): eight models from linear regression to LSTM, at CRSA, UM6P.",
+      body: ["Data from Google Earth Engine, time-series preparation and a comparison of eight models. Best result: an MLP with R² = 0.71 in the test period 2013–2021; simple linear regression reaches 0.70.",
              "A basis for water management in one of Morocco's key river basins."] },
   },
   {
@@ -286,7 +250,7 @@ const PROJECTS = [
   {
     id: "watershed", tags: ["ma"], img: "watershed", year: "2023",
     stack: ["ArcGIS", "DEM", "Hydrology"],
-    kpi: [["~38 000 km²", "Einzugsgebiet"], ["0–4500 m", "Höhenstufen"]],
+    kpi: [["~38,000 km²", "Einzugsgebiet"], ["0–4500 m", "Höhenstufen"]],
     de: { place: "Oum Er-Rbia, Marokko", title: "Charakterisierung Einzugsgebiet Oum Er-Rbia (GIS)",
       short: "Topografische, hydrologische, hypsometrische und morphometrische Analyse des Einzugsgebiets Oum Er-Rbia mit GIS und digitalen Höhenmodellen.",
       body: ["Abgrenzung des Einzugsgebiets, Gewässernetz nach Strahler-Ordnung, Hangneigung, Exposition und Schummerung aus dem DEM.",
@@ -316,16 +280,16 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { crops: "tiles/crops-thumb", solarroofs: "tiles/solarroofs-thumb", groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { crops: "tiles/crops-thumb", solarroofs: "tiles/solarroofs-thumb", groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", uhi: "tiles/uhi-class", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
-  { ico: "🛰️", de: "Fernerkundung", en: "Remote Sensing", items: ["Satellite Image Processing", "Image Classification", "Change Detection", "Hyperspectral Analysis", "Multispectral Processing", "Time-Series Analysis", "Spectral Indices (NDVI, NBR, NDWI)", "Land Surface Temperature", "SAR (Sentinel-1)", "InSAR Time Series (SBAS)", "Cloud Masking", "Automated Data Download"] },
-  { ico: "🧠", de: "Data Science & Machine Learning", en: "Data Science & Machine Learning", items: ["Statistics & Mathematics", "Machine Learning", "Deep Learning", "LSTM / GRU", "U-Net (CNN)", "Random Forest", "XGBoost", "SVR", "Feature Engineering", "Exploratory Data Analysis", "Data Cleaning", "Model Evaluation & Validation", "Data Visualization"] },
-  { ico: "🗺️", de: "GIS-Software & Tools", en: "GIS Software & Tools", items: ["ArcGIS Pro", "QGIS", "ENVI", "Agisoft Metashape", "Leica Geosystems", "Jupyter", "VS Code", "Google Colab", "Geospatial APIs", "Git & GitHub", "GitHub Actions"] },
-  { ico: "🐍", de: "Programmierung & Bibliotheken", en: "Programming & Libraries", items: ["Python", "R", "MATLAB", "JavaScript", "SQL / PostgreSQL", "NumPy", "Pandas", "GeoPandas", "Rasterio", "GDAL", "xarray", "Scikit-learn", "TensorFlow / Keras", "Matplotlib", "Seaborn"] },
-  { ico: "🌍", de: "Satellitendaten-Plattformen", en: "Satellite Data Platforms", items: ["Google Earth Engine", "Copernicus Data Space", "USGS Earth Explorer", "NASA Earthdata", "Copernicus Climate Data Store (ERA5)", "Sentinel Hub (EO Browser, API)", "AWS Open Data Registry", "NOAA CLASS", "NSIDC", "NASA SEDAC", "DWD Open Data", "Field Data Collection"] },
-  { ico: "💧", de: "Forschungsthemen", en: "Research Themes", items: ["Hydrological Modelling", "Hydrogeological Analysis", "Groundwater Monitoring (GRACE)", "Land Use / Land Cover Change", "Watershed & River Basin Studies", "Drought & Water Scarcity", "Flood Risk", "Urban Heat Islands"] },
+  { ico: "🛰️", de: "Fernerkundung", en: "Remote Sensing", items: ["Satellite Image Processing", "Image Classification", "Change Detection", "Hyperspectral Analysis", "Multispectral Processing", "Time-Series Analysis", "Spectral Indices (NDVI, NBR, NDWI)", "Land Surface Temperature", "SAR (Sentinel-1)", "InSAR Time Series (SBAS)", "Crop Type Mapping", "Cloud Masking", "Automated Data Download"] },
+  { ico: "🧠", de: "Data Science & Machine Learning", en: "Data Science & Machine Learning", items: ["Statistics & Mathematics", "Machine Learning", "Deep Learning", "PyTorch", "LSTM / GRU", "Transformer", "U-Net (CNN)", "Random Forest", "XGBoost", "SVR", "Feature Engineering", "Exploratory Data Analysis", "Data Cleaning", "Model Evaluation & Validation", "Data Visualization"] },
+  { ico: "🗺️", de: "GIS-Software & Tools", en: "GIS Software & Tools", items: ["ArcGIS Pro", "QGIS", "ENVI", "Agisoft Metashape", "Leica Geosystems", "Jupyter", "VS Code", "Google Colab", "Leaflet", "Geospatial APIs", "Git & GitHub"] },
+  { ico: "🐍", de: "Programmierung & Bibliotheken", en: "Programming & Libraries", items: ["Python", "R", "MATLAB", "JavaScript", "SQL / PostgreSQL / PostGIS", "NumPy", "Pandas", "GeoPandas", "Rasterio", "GDAL", "xarray", "Scikit-learn", "PyTorch", "TensorFlow / Keras", "Matplotlib", "Seaborn"] },
+  { ico: "🌍", de: "Satellitendaten-Plattformen", en: "Satellite Data Platforms", items: ["Google Earth Engine", "Copernicus Data Space", "USGS Earth Explorer", "NASA Earthdata", "Copernicus Climate Data Store (ERA5)", "Sentinel Hub (EO Browser, API)", "Microsoft Planetary Computer (STAC)", "AWS Open Data Registry", "NOAA CLASS", "NSIDC", "NASA SEDAC", "DWD Open Data", "Field Data Collection"] },
+  { ico: "💧", de: "Forschungsthemen", en: "Research Themes", items: ["Hydrological Modelling", "Hydrogeological Analysis", "Groundwater Monitoring (GRACE)", "Land Use / Land Cover Change", "Watershed & River Basin Studies", "Drought & Water Scarcity", "Forest Disturbance", "Ground Motion (InSAR)", "Crop Monitoring", "Methane Detection", "Solar Potential", "Urban Heat Islands"] },
 ];
 function renderSkills() {
   $("#skillGrid").innerHTML = SKILLS.map(g => `<div class="skill-card reveal">
@@ -449,6 +413,9 @@ const RESEARCH = [
   { status: "prep", date: "2026", repo: "https://github.com/ayouboihi/urban-heat-2030",
     de: ["Hitze in 78 deutschen Großstädten: Modell mit 100 m Auflösung, geprüft an unbekannten Städten", "Oberflächen-Hitzeinseln heute und Hitzerisiko um 2030."],
     en: ["Heat in 78 large German cities: a 100 m model tested on unseen cities", "Surface heat islands today and heat risk around 2030."] },
+  { status: "prep", date: "2026", repo: "https://github.com/ayouboihi/forest-risk-germany",
+    de: ["Wo stirbt der Wald nächstes Jahr? Bundesweite Prognose des Waldverlusts", "Ein-Jahres-Prognose auf 500 m, geprüft an den Borkenkäferjahren 2019–2025."],
+    en: ["Where will the forest die next year? A national forecast of forest loss", "One-year-ahead forecast at 500 m, tested on the bark-beetle years 2019–2025."] },
   { status: "prep", date: "2026", repo: "https://github.com/ayouboihi/methane-super-emitters",
     de: ["Wie groß muss eine Methanfahne sein, damit Sentinel-2 sie erkennt?", "Nachweisgrenzen eines U-Net und ihre Bedeutung für Europa."],
     en: ["How large must a methane plume be for Sentinel-2 to see it?", "Detection limits of a U-Net and what they mean for Europe."] },
@@ -485,7 +452,7 @@ const I18N = {
     "hero.cta1": "Projekte auf der Karte", "hero.cv": "Lebenslauf ansehen", "cv.pick": "Sprache wählen",
     "stat.1": "Open-Source-Projekte", "stat.2": "deutsche Großstädte",
     "stat.3": "Grundwasser\u00admessstellen", "stat.4": "Methanfahnen weltweit",
-    "stat.1d": "Code, Methode und Ergebnisse auf GitHub", "stat.2d": "Hitzekarten mit 100 m Auflösung und Ausblick bis 2030", "stat.3d": "in ganz Deutschland auf Trends und Dürre ausgewertet", "stat.4d": "mit Sentinel-2 abgeglichen, um ein U-Net zu prüfen", "about.p3": "Heute lebe ich in Deutschland und übertrage diese Arbeitsweise auf hiesige Fragen: Waldsterben, sinkendes Grundwasser, Hitze in Städten, Flash Droughts auf Ackerland. Ich baue die ganze Kette selbst: Daten über APIs laden (Copernicus, DWD, ERA5), aufbereiten, modellieren, an unabhängigen Daten prüfen und als Karte veröffentlichen. Zu einem Ergebnis gehören für mich auch seine Grenzen.", "about.p4": "Ich suche eine Stelle in Fernerkundung, GIS oder Geodaten, in Forschung, Behörde oder Unternehmen. Mein Deutsch bringe ich gerade auf C1.", "path.1": "Master Umweltgeomatik", "path.1d": "Masterarbeit am CRSA, UM6P", "path.2": "Promotionsstudium", "path.2d": "Fernerkundung & hydrologische Modellierung", "path.3": "Projekte über Deutschland", "path.3d": "Wald, Wasser, Hitze, Landwirtschaft", "path.now": "Heute",
+    "stat.1d": "Code, Methode und Ergebnisse auf GitHub", "stat.2d": "Hitzekarten mit 100 m Auflösung und Ausblick bis 2030", "stat.3d": "in ganz Deutschland auf Trends und Dürre ausgewertet", "stat.4d": "mit Sentinel-2 abgeglichen, um ein U-Net zu prüfen", "about.p3": "Heute lebe ich in Deutschland und übertrage diese Arbeitsweise auf hiesige Fragen: Waldsterben, sinkendes Grundwasser, Bodensenkung, Hitze in Städten, Dürre und Kulturarten auf Ackerland, Solarpotenzial von Dächern. Ich baue die ganze Kette selbst: Daten über APIs laden (Copernicus, DWD, ERA5), aufbereiten, modellieren, an unabhängigen Daten prüfen und als Karte veröffentlichen. Zu einem Ergebnis gehören für mich auch seine Grenzen.", "about.p4": "Ich suche eine Stelle in Fernerkundung, GIS oder Geodaten, in Forschung, Behörde oder Unternehmen. Mein Deutsch bringe ich gerade auf C1.", "path.1": "Master Umweltgeomatik", "path.1d": "Masterarbeit am CRSA, UM6P", "path.2": "Promotionsstudium", "path.2d": "Fernerkundung & hydrologische Modellierung", "path.3": "Projekte über Deutschland", "path.3d": "Wald, Wasser, Hitze, Landwirtschaft", "path.now": "Heute",
     "about.eyebrow": "01 — Über mich", "about.title": "Vom Pixel zur Entscheidung.",
     "about.p1": "Ich bin Geomatiker mit Schwerpunkt Fernerkundung und Wasser. Nach dem Master in Umweltgeomatik, von der ZAB als gleichwertig mit einem deutschen Master bewertet, folgte in Marokko ein Promotionsstudium in Fernerkundung und hydrologischer Modellierung (2023–2025, Université Sultan Moulay Slimane).",
     "about.p2": "Meine Forschungsfrage: Wie verändert sich der Grundwasserspeicher in einem großen Flusseinzugsgebiet Marokkos? Dafür habe ich GRACE-Satellitendaten mit Machine Learning, Deep Learning und hydrologischen Modellen verbunden. Zuvor habe ich am Center for Remote Sensing Applications (CRSA) der UM6P als Research Assistant gearbeitet und dort meine Masterarbeit zum selben Thema geschrieben.",
@@ -530,7 +497,7 @@ const I18N = {
     "hero.cta1": "Projects on the map", "hero.cv": "View CV", "cv.pick": "Choose a language",
     "stat.1": "open-source projects", "stat.2": "large German cities",
     "stat.3": "groundwater wells", "stat.4": "methane plumes worldwide",
-    "stat.1d": "code, method and results on GitHub", "stat.2d": "heat maps at 100 m resolution with an outlook to 2030", "stat.3d": "across Germany, analysed for trends and drought", "stat.4d": "matched with Sentinel-2 to test a U-Net", "about.p3": "Today I live in Germany and apply the same approach to questions here: forest dieback, falling groundwater, urban heat, flash droughts on cropland. I build the whole chain myself: pull data via APIs (Copernicus, DWD, ERA5), clean it, model it, test it on independent data and publish it as a map. For me, a result also includes its limits.", "about.p4": "I'm looking for a role in remote sensing, GIS or geodata, in research, the public sector or industry. I'm currently taking my German to C1.", "path.1": "Master in Environmental Geomatics", "path.1d": "Thesis at CRSA, UM6P", "path.2": "PhD studies", "path.2d": "Remote sensing & hydrological modelling", "path.3": "Projects about Germany", "path.3d": "Forests, water, heat, agriculture", "path.now": "Today",
+    "stat.1d": "code, method and results on GitHub", "stat.2d": "heat maps at 100 m resolution with an outlook to 2030", "stat.3d": "across Germany, analysed for trends and drought", "stat.4d": "matched with Sentinel-2 to test a U-Net", "about.p3": "Today I live in Germany and apply the same approach to questions here: forest dieback, falling groundwater, sinking ground, urban heat, drought and crop types on farmland, solar potential of roofs. I build the whole chain myself: pull data via APIs (Copernicus, DWD, ERA5), clean it, model it, test it on independent data and publish it as a map. For me, a result also includes its limits.", "about.p4": "I'm looking for a role in remote sensing, GIS or geodata, in research, the public sector or industry. I'm currently taking my German to C1.", "path.1": "Master in Environmental Geomatics", "path.1d": "Thesis at CRSA, UM6P", "path.2": "PhD studies", "path.2d": "Remote sensing & hydrological modelling", "path.3": "Projects about Germany", "path.3d": "Forests, water, heat, agriculture", "path.now": "Today",
     "about.eyebrow": "01 — About", "about.title": "From pixel to decision.",
     "about.p1": "I'm a geomatics engineer focused on remote sensing and water. After my Master in Environmental Geomatics, rated by the ZAB as equivalent to a German master's degree, I went on to PhD studies in remote sensing and hydrological modelling in Morocco (2023–2025, Sultan Moulay Slimane University).",
     "about.p2": "My research question: how does groundwater storage change across a large Moroccan river basin? I combined GRACE satellite data with machine learning, deep learning and hydrological models. Before that, I worked as a research assistant at the Center for Remote Sensing Applications (CRSA), UM6P, and wrote my master's thesis there on the same topic.",
@@ -550,7 +517,7 @@ const I18N = {
     "cv.subject": "CV request — Ayoub Oihi",
   },
 };
-const KPI_EN = { "möglicher Ertrag pro Jahr": "possible yield per year", "der möglichen Leistung installiert": "of the possible power installed", "Dachneigung wie im Kataster (±5°)": "roof slope as in the register (±5°)", "höchstens 2 mm/Jahr Abweichung": "within 2 mm per year", "stärkste Senkung pro Jahr (amtlich)": "fastest sinking per year (official)", "Grundwassermessstellen": "groundwater wells", "Großstädte à 100 m": "large cities at 100 m", "Test an neuen Städten": "test on unseen cities", "Menschen > 5 K": "people > 5 K", "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
+const KPI_EN = { "Felder richtig im neuen Jahr (Ende Juli)": "fields right in a new year (end of July)", "schon Ende Mai": "already by the end of May", "Feldjahre": "field seasons", "Plumes mit Sentinel-2-Szene ≤ 3 h": "plumes with a Sentinel-2 scene ≤ 3 h", "Grenze, ruhige Szenen (synthetisch)": "limit, quiet scenes (synthetic)", "Quellen über der Grenze": "sources above the limit", "Ackerland 1991–2025": "cropland 1991–2025", "Saisons mit Flash Drought (Mais)": "seasons with flash drought (maize)", "Dürreverluste bis 2050": "drought losses by 2050", "MLP, Test 2013–2021": "MLP, test 2013–2021", "möglicher Ertrag pro Jahr": "possible yield per year", "der möglichen Leistung installiert": "of the possible power installed", "Dachneigung wie im Kataster (±5°)": "roof slope as in the register (±5°)", "höchstens 2 mm/Jahr Abweichung": "within 2 mm per year", "stärkste Senkung pro Jahr (amtlich)": "fastest sinking per year (official)", "Grundwassermessstellen": "groundwater wells", "Großstädte à 100 m": "large cities at 100 m", "Test an neuen Städten": "test on unseen cities", "Menschen > 5 K": "people > 5 K", "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
   "SAR-Segmentierung": "SAR segmentation", "täglich": "daily", "Monitoring": "monitoring", "Aufnahmen 2023": "scenes 2023",
   "Klassen": "classes", "2 Schichten": "2 layers", "Fläche": "area", "extremes Risiko": "extreme risk", "Indizes": "indices",
   "mittl. NDVI": "mean NDVI", "verbessert": "improved", "verschlechtert": "degraded", "Satellit": "satellite",
@@ -564,6 +531,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let lang = localStorage.getItem("lang") || ((navigator.language || "de").startsWith("de") ? "de" : "en");
 const t = k => I18N[lang][k] ?? k;
 const kl = s => (lang === "en" ? (KPI_EN[s] || s) : s);
+/* KPI values are written the English way (1,135 · 0.90 · 10.1 M); German shows 1.135 · 0,90 · 10,1 Mio. */
+const kv = v => (lang === "en" ? v : v.replace(/[.,]/g, c => (c === "." ? "," : ".")).replace(/ M$/, " Mio."));
 
 /* ---- theme ---- */
 const root = document.documentElement;
@@ -681,7 +650,7 @@ function renderProjects() {
         <h3>${L.title}</h3>
         <p>${L.short}</p>
         <div class="tags">${p.stack.map(s => `<span>${s}</span>`).join("")}</div>
-        <div class="kpi">${p.kpi.map(([v, k]) => `<div><b>${v}</b><small>${kl(k)}</small></div>`).join("")}</div>
+        <div class="kpi">${p.kpi.map(([v, k]) => `<div><b>${kv(v)}</b><small>${kl(k)}</small></div>`).join("")}</div>
       </div></article>`;
   }).join("");
   $$(".proj").forEach(card => {
