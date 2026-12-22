@@ -12,6 +12,25 @@ const CONFIG = {
 /* ---------- Projects ---------- */
 const PROJECTS = [
   {
+    id: "crops", tags: ["de", "dl"], featured: true, img: "crops", year: "2026",
+    repo: "https://github.com/ayouboihi/crop-types-germany",
+    demo: "https://ayouboihi.github.io/crop-types-germany/",
+    stack: ["Sentinel-2 L2A", "Planetary Computer", "InVeKoS NRW & Brandenburg", "XGBoost", "PyTorch Transformer", "Leaflet"],
+    kpi: [["96 %", "Felder richtig im neuen Jahr (Ende Juli)"], ["85 %", "schon Ende Mai"], ["178.000", "Feldjahre"]],
+    de: { place: "NRW und Brandenburg", title: "Welche Kultur wächst hier? Früherkennung mit Sentinel-2",
+      short: "Ab welchem Monat erkennt Sentinel-2 die Kultur eines Feldes, wie sicher, und gilt das auch in einem neuen Jahr und einem anderen Bundesland?",
+      body: ["Für 178.000 Feldjahre in NRW (2023–2026) und Brandenburg (2026) wurde aus allen Sentinel-2-Aufnahmen von Oktober bis September der Median je Feld berechnet, mit Wolken- und Schattenmaske. Die Kultur stammt aus den Antragsdaten der Landwirte.",
+             "Geprüft wird nur auf Feldern, die das Modell nie gesehen hat: unbekannte 10-km-Blöcke, ein unbekanntes Jahr (NRW 2026) und ein unbekanntes Bundesland (Brandenburg). Bis Ende Juli sind in NRW 2026 96 % der Felder richtig (mittlerer F1 0,92), bis Ende Mai 85 %.",
+             "Jede Kultur hat ihren Monat: Raps, Grünland und Wintergerste ab Ende März, Winterweizen ab April, Mais ab Mai, Zuckerrüben ab Juni, Kartoffeln ab Juli. Antworten mit mindestens 90 % Sicherheit sind zu 99 % richtig.",
+             "In Brandenburg sind es 83 %: Roggen wird oft für Weizen gehalten, und Sonnenblumen, die in NRW fast fehlen, für Kartoffeln. Ein anderes Bundesland braucht eigene Trainingsdaten. Keine neue Methode, sondern ein offener, wiederholbarer Test mit aktuellen Daten."] },
+    en: { place: "NRW and Brandenburg, Germany", title: "Which Crop Grows Here? Early Crop Mapping with Sentinel-2",
+      short: "From which month can Sentinel-2 tell the crop of a field, how sure is it, and does that hold in a new year and another federal state?",
+      body: ["For 178,000 field seasons in North Rhine-Westphalia (2023–2026) and Brandenburg (2026), the median of every Sentinel-2 image from October to September was calculated per field, with clouds and shadows masked. The crop is what each farmer declared.",
+             "Testing uses only fields the model never saw: unseen 10 km blocks, an unseen year (NRW 2026) and an unseen state (Brandenburg). By the end of July, 96 % of NRW 2026 fields are right (mean F1 0.92); by the end of May, 85 %.",
+             "Each crop has its own month: rapeseed, grassland and winter barley from the end of March, winter wheat from April, maize from May, sugar beet from June, potatoes from July. Answers given with at least 90 % certainty are 99 % right.",
+             "In Brandenburg it is 83 %: rye is often taken for wheat, and sunflowers, almost absent in NRW, for potatoes. Another state needs its own training data. Not a new method, but an open, repeatable test on current data."] },
+  },
+  {
     id: "solarroofs", tags: ["de"], featured: true, img: "solarroofs", year: "2026",
     repo: "https://github.com/ayouboihi/solar-roofs-schwetzingen",
     demo: "https://ayouboihi.github.io/solar-roofs-schwetzingen/",
@@ -297,7 +316,7 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { solarroofs: "tiles/solarroofs-thumb", groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { crops: "tiles/crops-thumb", solarroofs: "tiles/solarroofs-thumb", groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", gw: "tiles/gw-thumb", uhi: "tiles/uhi-class", flood: "tiles/flood-thumb", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
@@ -731,7 +750,7 @@ modal.addEventListener("click", e => { if (e.target === modal) modal.close(); })
 
 /* ---- project map: own SVG, no external tiles ---- */
 const PM_NAMES = {
-  solarroofs: ["Solardächer", "Solar roofs"], groundmotion: ["Bodensenkung", "Sinking ground"], methane: ["Methan-Quellen", "Methane sources"], flashdrought: ["Flash Droughts", "Flash droughts"],
+  crops: ["Kulturarten", "Crop types"], solarroofs: ["Solardächer", "Solar roofs"], groundmotion: ["Bodensenkung", "Sinking ground"], methane: ["Methan-Quellen", "Methane sources"], flashdrought: ["Flash Droughts", "Flash droughts"],
   urbanheat: ["Hitze in Großstädten", "Heat in large cities"], forestrisk: ["Waldrisiko 2026", "Forest risk 2026"], forest: ["Waldverlust", "Forest loss"], gwdrought: ["Grundwasser-Dürre", "Groundwater drought"],
   gw: ["Grundwasser-Vorhersage", "Groundwater prediction"], uhi: ["Hitzeinseln", "Heat islands"], flood: ["Hochwasserrisiko", "Flood risk"],
   ndvi: ["Vegetation", "Vegetation"], grace: ["Grundwasserspeicher", "Groundwater storage"], landfill: ["Deponie-Standort", "Landfill site"], aviris: ["Mineralien", "Minerals"], watershed: ["Einzugsgebiet", "Watershed"], modis: ["MODIS-Vegetation", "MODIS vegetation"] };
