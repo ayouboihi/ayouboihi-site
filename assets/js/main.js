@@ -12,6 +12,25 @@ const CONFIG = {
 /* ---------- Projects ---------- */
 const PROJECTS = [
   {
+    id: "gracewells", tags: ["de", "dl"], featured: true, img: "gracewells", year: "2026",
+    repo: "https://github.com/ayouboihi/grace-downscaling-germany",
+    demo: "https://ayouboihi.github.io/grace-downscaling-germany/",
+    stack: ["GRACE / GRACE-FO", "ERA5-Land", "Google Earth Engine", "PyTorch LSTM", "Gradient Boosting", "Kriging", "Leaflet"],
+    kpi: [["r 0.80", "an unbekannten Messstellen (GRACE: 0,65)"], ["r 0.95", "für Regionen von rund 270 km"], ["3,150", "Messstellen im Test"]],
+    de: { place: "ganz Deutschland", title: "Grundwasser aus dem All, feiner aufgelöst: GRACE-Downscaling",
+      short: "GRACE-Satelliten sehen Grundwasser nur sehr grob. Wie lässt sich das Bild schärfen, und stimmt es dann wirklich mit den Messstellen überein?",
+      body: ["Das übliche Rezept, GRACE mit Wetterdaten auf rund 10 km zu verfeinern, bringt in Deutschland nichts: Das Ergebnis passt nicht besser zu den Messstellen als das grobe Original.",
+             "Was hilft: Das Modell lernt direkt von Grundwassermessstellen, mit Wetter, Aquifer, Boden und GRACE als Eingaben. Ein LSTM erreicht in Regionen und Jahren, die es nie gesehen hat (2013–2022), eine mittlere Korrelation von 0,80 je Messstelle (GRACE: 0,65) und 0,95 für Regionen von rund 270 km (GRACE: 0,84).",
+             "Der größte Teil kommt aus Wetter und Standortdaten; Satelliten und ERA5-Land verbessern das LSTM nur wenig. Messstellen, die nicht mehr gemessen werden, lassen sich mit Nachbarmessstellen zehn Jahre weit fortschreiben (Korrelation 0,94).",
+             "Die interaktive Karte zeigt jeden Monat von 2003 bis 2022 mit dem gemessenen Fehler. Sie nutzt ein einfacheres Modell plus Messstellen. Hoch- und Tiefphasen werden gut getroffen, die genaue Höhe weniger gut."] },
+    en: { place: "all of Germany", title: "Groundwater from Space, in Finer Detail: Downscaling GRACE",
+      short: "GRACE satellites see groundwater only very coarsely. How can the picture be sharpened, and does it then really match the wells?",
+      body: ["The usual recipe, refining GRACE to about 10 km with weather data, brings nothing in Germany: the result matches the wells no better than the coarse original.",
+             "What helps is letting the model learn from groundwater wells directly, with weather, aquifer, soil and GRACE as inputs. In regions and years it never saw (2013–2022), an LSTM reaches a median correlation of 0.80 per well (GRACE: 0.65) and 0.95 for regions of about 270 km (GRACE: 0.84).",
+             "Most of the skill comes from weather and site data; satellites and ERA5-Land improve the LSTM only a little. Wells that are no longer measured can be continued for ten years with the help of other wells (correlation 0.94).",
+             "The interactive map shows every month from 2003 to 2022 with the measured error. It uses a simpler model plus the wells. High and low phases are captured well, their exact size less well."] },
+  },
+  {
     id: "crops", tags: ["de", "dl"], featured: true, img: "crops", year: "2026",
     repo: "https://github.com/ayouboihi/crop-types-germany",
     demo: "https://ayouboihi.github.io/crop-types-germany/",
@@ -280,7 +299,7 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { crops: "tiles/crops-thumb", solarroofs: "tiles/solarroofs-thumb", groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", uhi: "tiles/uhi-class", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { gracewells: "tiles/gracewells-thumb", crops: "tiles/crops-thumb", solarroofs: "tiles/solarroofs-thumb", groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", uhi: "tiles/uhi-class", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
@@ -517,7 +536,7 @@ const I18N = {
     "cv.subject": "CV request — Ayoub Oihi",
   },
 };
-const KPI_EN = { "Felder richtig im neuen Jahr (Ende Juli)": "fields right in a new year (end of July)", "schon Ende Mai": "already by the end of May", "Feldjahre": "field seasons", "Plumes mit Sentinel-2-Szene ≤ 3 h": "plumes with a Sentinel-2 scene ≤ 3 h", "Grenze, ruhige Szenen (synthetisch)": "limit, quiet scenes (synthetic)", "Quellen über der Grenze": "sources above the limit", "Ackerland 1991–2025": "cropland 1991–2025", "Saisons mit Flash Drought (Mais)": "seasons with flash drought (maize)", "Dürreverluste bis 2050": "drought losses by 2050", "MLP, Test 2013–2021": "MLP, test 2013–2021", "möglicher Ertrag pro Jahr": "possible yield per year", "der möglichen Leistung installiert": "of the possible power installed", "Dachneigung wie im Kataster (±5°)": "roof slope as in the register (±5°)", "höchstens 2 mm/Jahr Abweichung": "within 2 mm per year", "stärkste Senkung pro Jahr (amtlich)": "fastest sinking per year (official)", "Grundwassermessstellen": "groundwater wells", "Großstädte à 100 m": "large cities at 100 m", "Test an neuen Städten": "test on unseen cities", "Menschen > 5 K": "people > 5 K", "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
+const KPI_EN = { "an unbekannten Messstellen (GRACE: 0,65)": "at unseen wells (GRACE: 0.65)", "für Regionen von rund 270 km": "for regions of about 270 km", "Messstellen im Test": "wells in the test", "Felder richtig im neuen Jahr (Ende Juli)": "fields right in a new year (end of July)", "schon Ende Mai": "already by the end of May", "Feldjahre": "field seasons", "Plumes mit Sentinel-2-Szene ≤ 3 h": "plumes with a Sentinel-2 scene ≤ 3 h", "Grenze, ruhige Szenen (synthetisch)": "limit, quiet scenes (synthetic)", "Quellen über der Grenze": "sources above the limit", "Ackerland 1991–2025": "cropland 1991–2025", "Saisons mit Flash Drought (Mais)": "seasons with flash drought (maize)", "Dürreverluste bis 2050": "drought losses by 2050", "MLP, Test 2013–2021": "MLP, test 2013–2021", "möglicher Ertrag pro Jahr": "possible yield per year", "der möglichen Leistung installiert": "of the possible power installed", "Dachneigung wie im Kataster (±5°)": "roof slope as in the register (±5°)", "höchstens 2 mm/Jahr Abweichung": "within 2 mm per year", "stärkste Senkung pro Jahr (amtlich)": "fastest sinking per year (official)", "Grundwassermessstellen": "groundwater wells", "Großstädte à 100 m": "large cities at 100 m", "Test an neuen Städten": "test on unseen cities", "Menschen > 5 K": "people > 5 K", "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
   "SAR-Segmentierung": "SAR segmentation", "täglich": "daily", "Monitoring": "monitoring", "Aufnahmen 2023": "scenes 2023",
   "Klassen": "classes", "2 Schichten": "2 layers", "Fläche": "area", "extremes Risiko": "extreme risk", "Indizes": "indices",
   "mittl. NDVI": "mean NDVI", "verbessert": "improved", "verschlechtert": "degraded", "Satellit": "satellite",
@@ -719,7 +738,7 @@ modal.addEventListener("click", e => { if (e.target === modal) modal.close(); })
 
 /* ---- project map: own SVG, no external tiles ---- */
 const PM_NAMES = {
-  crops: ["Kulturarten", "Crop types"], solarroofs: ["Solardächer", "Solar roofs"], groundmotion: ["Bodensenkung", "Sinking ground"], methane: ["Methan-Quellen", "Methane sources"], flashdrought: ["Flash Droughts", "Flash droughts"],
+  gracewells: ["GRACE feiner", "Finer GRACE"], crops: ["Kulturarten", "Crop types"], solarroofs: ["Solardächer", "Solar roofs"], groundmotion: ["Bodensenkung", "Sinking ground"], methane: ["Methan-Quellen", "Methane sources"], flashdrought: ["Flash Droughts", "Flash droughts"],
   urbanheat: ["Hitze in Großstädten", "Heat in large cities"], forestrisk: ["Waldrisiko 2026", "Forest risk 2026"], forest: ["Waldverlust", "Forest loss"], gwdrought: ["Grundwasser-Dürre", "Groundwater drought"],
   gw: ["Grundwasser-Vorhersage", "Groundwater prediction"], uhi: ["Hitzeinseln", "Heat islands"], flood: ["Hochwasserrisiko", "Flood risk"],
   ndvi: ["Vegetation", "Vegetation"], grace: ["Grundwasserspeicher", "Groundwater storage"], landfill: ["Deponie-Standort", "Landfill site"], aviris: ["Mineralien", "Minerals"], watershed: ["Einzugsgebiet", "Watershed"], modis: ["MODIS-Vegetation", "MODIS vegetation"] };
