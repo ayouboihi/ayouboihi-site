@@ -12,6 +12,25 @@ const CONFIG = {
 /* ---------- Projects ---------- */
 const PROJECTS = [
   {
+    id: "flood24", tags: ["de", "dl"], featured: true, img: "flood24", year: "2026",
+    repo: "https://github.com/ayouboihi/flood-bavaria-2024",
+    demo: "https://ayouboihi.github.io/flood-bavaria-2024/",
+    stack: ["Sentinel-1 SAR", "Planetary Computer", "PyTorch U-Net", "Sen1Floods11", "Copernicus EMS", "Leaflet"],
+    kpi: [["5 / 5", "Tests besser als die einfache Methode"], ["67–69 %", "der Flut auf Äckern und Wiesen gefunden (Regensburg)"], ["11 %", "der Flut im Wald gefunden"]],
+    de: { place: "Bayern", title: "Hochwasser Juni 2024: Was sieht Radar aus dem All?",
+      short: "Wie gut erkennt das kostenlose Sentinel-1-Radar ein echtes Hochwasser in Bayern, und wo ist es blind?",
+      body: ["Das Hochwasser vom Juni 2024 wurde aus Sentinel-1-Bildern kartiert und mit Copernicus-Karten verglichen, die aus anderen Satelliten stammen (TerraSAR-X, PAZ, RADARSAT-2, Sentinel-2).",
+             "Ein U-Net, das nie deutsche Daten gesehen hat, ist im Mittel aus fünf Trainingsläufen in allen fünf Tests besser als ein einfacher Vorher-Nachher-Vergleich (Übereinstimmung IoU 0,26 bis 0,71 statt 0,20 bis 0,66). Ein einzelner Lauf gewinnt nur 20 von 25 Vergleichen.",
+             "Die erste Version scheiterte: Die Bilder hier rauschen stärker als die Trainingsbilder. Erst künstliches Rauschen im Training löste das Problem. Diese Änderung kam nach dem ersten Test und steht so auch im Bericht.",
+             "Die größte Lücke ist der Wald: Zwischen Regensburg und Deggendorf fand das Radar nur 11 % der überfluteten Waldfläche. In Landsberg und Landshut bleibt die Übereinstimmung gering. Die Vergleichskarten sind selbst Satellitenkarten, keine Messung am Boden."] },
+    en: { place: "Bavaria, Germany", title: "Flood of June 2024: What Does Radar See from Space?",
+      short: "How well does free Sentinel-1 radar see a real flood in Bavaria, and where is it blind?",
+      body: ["The flood of June 2024 was mapped from Sentinel-1 images and compared with Copernicus maps made from other satellites (TerraSAR-X, PAZ, RADARSAT-2, Sentinel-2).",
+             "A U-Net that never saw German data, averaged over five training runs, beats a simple before/after comparison in all five tests (agreement, IoU, 0.26 to 0.71 instead of 0.20 to 0.66). A single run wins only 20 of 25 comparisons.",
+             "The first version failed: the images here are noisier than the training images. Adding noise during training solved it. This change came after the first test, and the report says so.",
+             "The largest gap is forest: between Regensburg and Deggendorf the radar found only 11 % of the flooded forest. In Landsberg and Landshut the agreement stays low. The reference maps are satellite maps too, not ground measurements."] },
+  },
+  {
     id: "gracewells", tags: ["de", "dl"], featured: true, img: "gracewells", year: "2026",
     repo: "https://github.com/ayouboihi/grace-downscaling-germany",
     demo: "https://ayouboihi.github.io/grace-downscaling-germany/",
@@ -299,7 +318,7 @@ const PROJECTS = [
 ];
 
 /* card thumbnails (cropped); the modal shows the full figure */
-const THUMBS = { gracewells: "tiles/gracewells-thumb", crops: "tiles/crops-thumb", solarroofs: "tiles/solarroofs-thumb", groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", uhi: "tiles/uhi-class", ndvi: "tiles/ndvi-chg" };
+const THUMBS = { flood24: "tiles/flood24-thumb", gracewells: "tiles/gracewells-thumb", crops: "tiles/crops-thumb", solarroofs: "tiles/solarroofs-thumb", groundmotion: "tiles/groundmotion-thumb", methane: "tiles/methane-thumb", flashdrought: "tiles/flashdrought-thumb", urbanheat: "tiles/urbanheat-thumb", forestrisk: "tiles/forestrisk-thumb", forest: "tiles/forest-thumb", gwdrought: "tiles/gwdrought-thumb", uhi: "tiles/uhi-class", ndvi: "tiles/ndvi-chg" };
 
 /* ---------- Skills (from the original portfolio + GitHub projects) ---------- */
 const SKILLS = [
@@ -536,7 +555,7 @@ const I18N = {
     "cv.subject": "CV request — Ayoub Oihi",
   },
 };
-const KPI_EN = { "an unbekannten Messstellen (GRACE: 0,65)": "at unseen wells (GRACE: 0.65)", "für Regionen von rund 270 km": "for regions of about 270 km", "Messstellen im Test": "wells in the test", "Felder richtig im neuen Jahr (Ende Juli)": "fields right in a new year (end of July)", "schon Ende Mai": "already by the end of May", "Feldjahre": "field seasons", "Plumes mit Sentinel-2-Szene ≤ 3 h": "plumes with a Sentinel-2 scene ≤ 3 h", "Grenze, ruhige Szenen (synthetisch)": "limit, quiet scenes (synthetic)", "Quellen über der Grenze": "sources above the limit", "Ackerland 1991–2025": "cropland 1991–2025", "Saisons mit Flash Drought (Mais)": "seasons with flash drought (maize)", "Dürreverluste bis 2050": "drought losses by 2050", "MLP, Test 2013–2021": "MLP, test 2013–2021", "möglicher Ertrag pro Jahr": "possible yield per year", "der möglichen Leistung installiert": "of the possible power installed", "Dachneigung wie im Kataster (±5°)": "roof slope as in the register (±5°)", "höchstens 2 mm/Jahr Abweichung": "within 2 mm per year", "stärkste Senkung pro Jahr (amtlich)": "fastest sinking per year (official)", "Grundwassermessstellen": "groundwater wells", "Großstädte à 100 m": "large cities at 100 m", "Test an neuen Städten": "test on unseen cities", "Menschen > 5 K": "people > 5 K", "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
+const KPI_EN = { "Tests besser als die einfache Methode": "tests better than the simple method", "der Flut auf Äckern und Wiesen gefunden (Regensburg)": "of the flood on fields and grassland found (Regensburg)", "der Flut im Wald gefunden": "of the flood in forest found", "an unbekannten Messstellen (GRACE: 0,65)": "at unseen wells (GRACE: 0.65)", "für Regionen von rund 270 km": "for regions of about 270 km", "Messstellen im Test": "wells in the test", "Felder richtig im neuen Jahr (Ende Juli)": "fields right in a new year (end of July)", "schon Ende Mai": "already by the end of May", "Feldjahre": "field seasons", "Plumes mit Sentinel-2-Szene ≤ 3 h": "plumes with a Sentinel-2 scene ≤ 3 h", "Grenze, ruhige Szenen (synthetisch)": "limit, quiet scenes (synthetic)", "Quellen über der Grenze": "sources above the limit", "Ackerland 1991–2025": "cropland 1991–2025", "Saisons mit Flash Drought (Mais)": "seasons with flash drought (maize)", "Dürreverluste bis 2050": "drought losses by 2050", "MLP, Test 2013–2021": "MLP, test 2013–2021", "möglicher Ertrag pro Jahr": "possible yield per year", "der möglichen Leistung installiert": "of the possible power installed", "Dachneigung wie im Kataster (±5°)": "roof slope as in the register (±5°)", "höchstens 2 mm/Jahr Abweichung": "within 2 mm per year", "stärkste Senkung pro Jahr (amtlich)": "fastest sinking per year (official)", "Grundwassermessstellen": "groundwater wells", "Großstädte à 100 m": "large cities at 100 m", "Test an neuen Städten": "test on unseen cities", "Menschen > 5 K": "people > 5 K", "Waldzellen à 500 m": "forest cells of 500 m", "Verlust in Top-10 %": "of loss in top-10 % risk", "EFDA-Validierung": "EFDA validation", "Messstellen": "monitoring wells", "signifikant fallend": "significantly falling", "Nowcast-Validierung": "nowcast validation", "Wald analysiert": "forest analysed", "Verlust Harz": "loss in Harz", "Modelle": "models", "max. LST": "max LST", "Hitzeinsel": "heat island", "Datenquellen": "data sources",
   "SAR-Segmentierung": "SAR segmentation", "täglich": "daily", "Monitoring": "monitoring", "Aufnahmen 2023": "scenes 2023",
   "Klassen": "classes", "2 Schichten": "2 layers", "Fläche": "area", "extremes Risiko": "extreme risk", "Indizes": "indices",
   "mittl. NDVI": "mean NDVI", "verbessert": "improved", "verschlechtert": "degraded", "Satellit": "satellite",
@@ -738,7 +757,7 @@ modal.addEventListener("click", e => { if (e.target === modal) modal.close(); })
 
 /* ---- project map: own SVG, no external tiles ---- */
 const PM_NAMES = {
-  gracewells: ["GRACE feiner", "Finer GRACE"], crops: ["Kulturarten", "Crop types"], solarroofs: ["Solardächer", "Solar roofs"], groundmotion: ["Bodensenkung", "Sinking ground"], methane: ["Methan-Quellen", "Methane sources"], flashdrought: ["Flash Droughts", "Flash droughts"],
+  flood24: ["Hochwasser 2024", "Flood 2024"], gracewells: ["GRACE feiner", "Finer GRACE"], crops: ["Kulturarten", "Crop types"], solarroofs: ["Solardächer", "Solar roofs"], groundmotion: ["Bodensenkung", "Sinking ground"], methane: ["Methan-Quellen", "Methane sources"], flashdrought: ["Flash Droughts", "Flash droughts"],
   urbanheat: ["Hitze in Großstädten", "Heat in large cities"], forestrisk: ["Waldrisiko 2026", "Forest risk 2026"], forest: ["Waldverlust", "Forest loss"], gwdrought: ["Grundwasser-Dürre", "Groundwater drought"],
   gw: ["Grundwasser-Vorhersage", "Groundwater prediction"], uhi: ["Hitzeinseln", "Heat islands"], flood: ["Hochwasserrisiko", "Flood risk"],
   ndvi: ["Vegetation", "Vegetation"], grace: ["Grundwasserspeicher", "Groundwater storage"], landfill: ["Deponie-Standort", "Landfill site"], aviris: ["Mineralien", "Minerals"], watershed: ["Einzugsgebiet", "Watershed"], modis: ["MODIS-Vegetation", "MODIS vegetation"] };
